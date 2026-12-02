@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-02T13:20:10Z",
- "next": "2026-12-04T13:20:10Z",
+ "generated": "2026-12-02T13:24:52Z",
+ "next": "2026-12-04T13:24:52Z",
  "method": "Automated every 48 hours from public news headlines using keyword rules (no AI). Headlines, sources and links only.",
- "newThisRun": 90,
+ "newThisRun": 22,
  "errors": [
-  "JM: HTTPError"
+  "CAR: HTTPError"
  ],
  "items": [
   {
@@ -29,6 +29,16 @@
    ]
   },
   {
+   "title": "Digital Vouchers Help Families of Children with Disabilities Recover After Hurricane Melissa",
+   "source": "Unicef",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQZ0t6bnhFOE9rakZVZWpicFI1Q2N5MlpfcUZoSVRUeDRmaW5GeEhBQlVDdUg2YTJBWE5FMllKYXM4SWpfRmdfV1FGTjRURk5UM05NTVYxZ0JIZWJnR0daWHdCTklfbEFLa1pjT3htVmFiYlhfZkxKMklDdHZCZmtTZWR6TU5wVWptWWFBUUtITW4wX2xuZV92Tko1eGRVZmRNa3V2MnVUckpTQmhHeE9tYVh2bXU1QkhReDhNZDdrejg?oc=5",
+   "date": "2026-12-01T02:09:23Z",
+   "country": "JM",
+   "topics": [
+    "Inclusion and rights"
+   ]
+  },
+  {
    "title": "Bringing a Caribbean classic to life with sign language",
    "source": "Trinidad Guardian",
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNR0FWMjhUSHJ6YmVWZjI4c0N4T2hoeXBYRlpMMjFfcVA5ZzN0c0xlamJKYVFRQmFZLWJZQ0dRSmFXVHR3X093LU5DOFZXb2piSWt5MGRES1lDM3V2Vjk4dmpGaVVWQllvdkVZVTh6N3RPRWc4MkJ4WHpGZDM5d1Y4M2xkUXNKd2pIaUVkQ0l6a0I5YUJwbzItU2wxczF3S094TURvRzdKeU1fNDN2Y3d6NVR3?oc=5",
@@ -36,6 +46,16 @@
    "country": "TT",
    "topics": [
     "Deaf and hearing"
+   ]
+  },
+  {
+   "title": "Education Ministry To Observe Disabilities Awareness Week",
+   "source": "Jamaica Information Service",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOTUY3STBQWDY5N0dDMWhNakVjMzBncjEtS2Z2c2JHUE9Xb3doMTk1cGI2ZnlfUHlNV0VnY3B4ZzRpZG1rZExvRjF0TnFxODZOeFlGc241MmRDVGtWZHlqSTFjOC0xV3B5QjVpUzEzX2VSMFhaekNSaWRaMi1kMVZWRGFORQ?oc=5",
+   "date": "2026-11-29T19:57:02Z",
+   "country": "JM",
+   "topics": [
+    "Policy and funding"
    ]
   },
   {
@@ -66,6 +86,47 @@
    "country": "KN",
    "topics": [
     "Blind and vision"
+   ]
+  },
+  {
+   "title": "Deaf Dance Company Archives",
+   "source": "Jamaica Observer",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9aNlFnblQ0dEZCelpfdzhxTHQ0THJQa3JKdEJURUF5bW10V0NwdzVxT3k2ejhxaTFnSXdKLXhqNmViV3lxa3A3bVhXakZNbWpRYlY5N01hU3hjREViZW9xTjFCT1JrUQ?oc=5",
+   "date": "2026-11-21T04:37:59Z",
+   "country": "JM",
+   "topics": [
+    "Deaf and hearing"
+   ]
+  },
+  {
+   "title": "PAH! Deaf Dance Company wins gold at global championships",
+   "source": "Jamaica Observer",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQWGlVdG0zSjBOT0ZhUzhHaVhSQVBrbGZfRUZVR2RYMUJSeVQyN21lRXRQWlJWVGxlenZVdWYwMGpsdWhEaUFlaUotQWlDcUV3WkdtUGNSaEhxTkc1OEZNMThxbi16QzV5blliZUxmOUw3NFJLbHFnYnBQMTNzUnNEb3N5blktZ1hOZTVRcmtGdThHb1lnYkpGQmpJcFU5QQ?oc=5",
+   "date": "2026-11-20T08:00:00Z",
+   "country": "JM",
+   "topics": [
+    "Deaf and hearing"
+   ]
+  },
+  {
+   "title": "I woke up blind! Nail tech fighting to regain sight she lost to glaucoma",
+   "source": "Jamaica Star",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNT3NZb3M2djVrdENUZE1aVVdtTDZUd3hZN2M3bEY3aDJ6X2dfWEs0dEFCalcxRnBWSnVPUzlpV0hJNEFuSGcxRlZwUUZ6UjA4dGstejQ5Z0RJNnJCYnBfbWNZSWZGWWk2Q1gtU05GSk4yajQ0MzZmN1c4Tm1Wd1QzaDBYM1VRbXJacE1xSDFzQ1ZYdndQNWdsVzdlN0tmTTZKSy1rNWp3d0hZblVpS0E?oc=5",
+   "date": "2026-11-20T06:23:52Z",
+   "country": "JM",
+   "topics": [
+    "Blind and vision"
+   ]
+  },
+  {
+   "title": "Lister Mair/Gilby High School for the Deaf Benefits from STEAM Education Workshop",
+   "source": "Jamaica Information Service",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPU2xlY2JDQjc1bVNxOHg4N0gySEF0R1picEtJTFJ2N3lWbWtmMk9lVHJaa0wzaEtpeV9fejJKbHZDUDZzTi0wRno5QkdpWU81OEhqcDg1MEoyVEM4ZEhIRUcyMUNTc1ZyaUZvTWt6NEJKdl9sYzNoc3FTV25lTno1amVTRE5YQ3lJU0xFaXdmOUE4dVlVY19WQ2J6cjdXV1FsVXRN?oc=5",
+   "date": "2026-11-19T08:00:00Z",
+   "country": "JM",
+   "topics": [
+    "Deaf and hearing",
+    "Teachers and training"
    ]
   },
   {
