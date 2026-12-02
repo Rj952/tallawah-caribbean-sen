@@ -12,3 +12,4 @@ jobs:
           node-version: 22
       - run: node tests/engine.test.mjs
       - run: python3 tests/news.test.py
+      - run: python3 tests/map.test.py

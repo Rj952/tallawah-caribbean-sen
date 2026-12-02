@@ -44,7 +44,8 @@ h3 { font-size: 1.35rem; margin: 1.2em 0 .4em; }
 
 /* Layout: left rail + main */
 .shell { display: grid; grid-template-columns: 250px 1fr; gap: 1.5rem; padding: 1rem clamp(1rem, 4vw, 2.5rem) 3rem; max-width: 1400px; margin: 0 auto; }
-nav.rail ol { list-style: none; margin: 0; padding: 0; counter-reset: r; position: sticky; top: 1rem; }
+nav.rail ol { list-style: none; margin: 0; padding: 0; counter-reset: r; }
+@media (min-width: 861px) { nav.rail { position: sticky; top: 1rem; align-self: start; } }
 nav.rail li { margin: 0 0 .35rem; }
 nav.rail a { display: flex; gap: .7rem; align-items: center; color: var(--paper); text-decoration: none; padding: .55rem .75rem; border-radius: 10px; border-left: 4px solid transparent; }
 nav.rail a span.k { font-family: var(--font-head); color: var(--sun); width: 1.6rem; text-align: center; }
@@ -232,3 +233,17 @@ nav.rail, main, .shell > * { min-width: 0; }
 .nitem { padding: .7rem 0; border-bottom: 2px dashed var(--line); display: grid; gap: .25rem; }
 .nitem a { font-weight: 700; font-size: 1.05rem; }
 .nitem .badge { margin-left: 0; }
+/* Inclusion map */
+.mapgrid { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(240px, 1fr); gap: 1.2rem; align-items: start; }
+@media (max-width: 900px) { .mapgrid { grid-template-columns: 1fr; } }
+.worldmap { width: 100%; height: auto; display: block; border: 3px solid var(--ink); border-radius: 12px; background: #bfe3ee; }
+.worldmap path { transition: opacity .15s; }
+.worldmap path:hover { opacity: .8; }
+.worldmap path.hot { cursor: pointer; }
+.worldmap path.hot:focus { outline: none; stroke: var(--alert); stroke-width: 3; }
+.worldmap path[data-sel] { stroke: var(--alert); stroke-width: 3; }
+.legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: .7rem 0; font-size: .9rem; }
+.legend .lg { display: inline-flex; align-items: center; gap: .35rem; }
+.legend i { width: 18px; height: 18px; border: 2px solid var(--ink); border-radius: 4px; display: inline-block; }
+#mpanel { background: #fffdf2; border: 2px solid var(--ink); border-radius: 12px; padding: .8rem 1rem; }
+#mpanel h3 { margin-top: 0; }

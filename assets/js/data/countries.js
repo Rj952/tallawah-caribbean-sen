@@ -115,6 +115,9 @@
       languages: "Vincentian Creole and Standard English.",
       services: ["Ministry of Education special education services", "Child protection services (social development)"] }
   };
+  /* UN M49 codes (used by the world map) and disability-law status for the Caribbean map layer. */
+  T.M49 = { AG: "28", BS: "44", BB: "52", BZ: "84", DM: "212", GD: "308", GY: "328", JM: "388", KN: "659", LC: "662", VC: "670", TT: "780" };
+  T.LAW_STATUS = { JM: "act", GY: "act", BS: "act", AG: "act", TT: "equality", BB: "equality" };
   T.COUNTRY_ORDER = ["AG", "BS", "BB", "BZ", "DM", "GD", "GY", "JM", "KN", "LC", "VC", "TT"];
 
   /* Region-wide frameworks every country shares. */

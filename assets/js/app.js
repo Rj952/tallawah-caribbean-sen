@@ -4,7 +4,7 @@
   var E = T.esc, $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var VAULT_KEY = "tallawah.vault.v1", ACK_KEY = "tallawah.ack.v1", COUNTRY_KEY = "tallawah.country.v1", LOCK_MIN = 20;
   T.CONTENT_STATUS = "Content written with AI assistance.";
-  var S = { news: null, nfc: "", nft: "", rq: "", rtype: "", rscope: "", rtopic: "", country: "JM", key: null, salt: null, data: null, saveTimer: null, idleTimer: null, composer: {}, coordTab: "services", atlasArea: "all", atlasQ: "" };
+  var S = { geo: null, mapd: null, mview: "world", mlevel: "PRIMAR", mlayer: "law", msel: "", news: null, nfc: "", nft: "", rq: "", rtype: "", rscope: "", rtopic: "", country: "JM", key: null, salt: null, data: null, saveTimer: null, idleTimer: null, composer: {}, coordTab: "services", atlasArea: "all", atlasQ: "" };
 
   /* ---------- country ---------- */
   function CC(r) { var k = (r && r.student && r.student.country) || S.country || "JM"; return T.COUNTRIES[k] || T.COUNTRIES.JM; }
@@ -88,6 +88,7 @@
       card("#/records", "Services coordination", "Log referrals, waiting times, contacts, meetings and documents so every service is tracked, traced and documented.") +
       card("#/partnership", "Home–school partnership", "Why it matters, Caribbean family realities, meeting toolkit, parents' rights and ready-to-use templates.") +
       card("#/inclusion", "Removing barriers", "Nine kinds of barrier with practical fixes, Universal Design for Learning, and a school inclusion self-review.") +
+      card("#/map", "World inclusion map", "A live map of schools' readiness for learners with disabilities (UN SDG data), with a Caribbean close-up of laws and news.") +
       card("#/news", "Latest updates", "Caribbean special education news, collected automatically every 48 hours and filtered by country and topic.") +
       card("#/research", "Research & evidence", "A searchable database of Caribbean studies, reports, data and policies, plus international guidance from UNESCO, UNICEF, WHO and others.") +
       card("#/international", "International practice", "How Tallawah connects to UNESCO, UNICEF, WHO, the World Bank, CARICOM, the OECS and leading evidence organisations.") +
@@ -225,6 +226,76 @@
         items.length ? '<p class="hint">' + items.length + " headline" + (items.length === 1 ? "" : "s") + ' from the last 60 days</p><ul class="news">' + items.map(newsItem).join("") + "</ul>" :
         "<p>No headlines yet for this filter. The collector runs every 48 hours; quieter countries may have fewer stories.</p>") +
       '<div class="callout">Headlines are gathered automatically and may occasionally include an item that is only loosely related. Inclusion is not an endorsement. Check the original story before you share or act on it. For policy and law, rely on official Ministry sources.</div></section>';
+  };
+
+  /* ---------- world inclusive education map ---------- */
+  function loadJSON(url, cb) {
+    if (!window.fetch || location.protocol === "file:") return cb(null);
+    fetch(url, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(cb, function () { cb(null); });
+  }
+  var BUCKETS = [[0, 25, "#cfe0ff", "0–24%"], [25, 50, "#86aaf5", "25–49%"], [50, 75, "#3d7bff", "50–74%"], [75, 101, "#0d3d8c", "75–100%"]];
+  var NODATA = "#e8e0c4";
+  function bucket(v) { for (var i = 0; i < BUCKETS.length; i++) if (v >= BUCKETS[i][0] && v < BUCKETS[i][1]) return BUCKETS[i]; return null; }
+  var LAW = { act: ["#0d3d8c", "Comprehensive disability act"], equality: ["#3d7bff", "Equality / anti-discrimination law covering disability"], none: ["#ffc914", "No comprehensive disability act identified"] };
+  function codeByM49(id) { for (var k in T.M49) if (T.M49[k] === id) return k; return null; }
+  function newsCounts() { var c = {}; ((S.news || {}).items || []).forEach(function (n) { c[n.country] = (c[n.country] || 0) + 1; }); return c; }
+  function mapFill(id) {
+    var lv = S.mapd && S.mapd.data && S.mapd.data[S.mlevel] || {}, code = codeByM49(id);
+    if (S.mview === "carib" && S.mlayer === "law") { if (!code) return NODATA; return LAW[T.LAW_STATUS[code] || "none"][0]; }
+    if (S.mview === "carib" && S.mlayer === "news") { if (!code) return NODATA; var n = newsCounts()[code] || 0; return n === 0 ? "#fff7d6" : n < 3 ? "#ffe27a" : n < 8 ? "#ffc914" : "#c98a00"; }
+    var rec = lv[id]; var b = rec && bucket(rec.v); return b ? b[2] : NODATA;
+  }
+  function mapLabel(id, name) {
+    var lv = S.mapd && S.mapd.data && S.mapd.data[S.mlevel] || {}, rec = lv[id], code = codeByM49(id), nm = code ? T.COUNTRIES[code].name : name;
+    if (S.mview === "carib" && S.mlayer === "law") return nm + (code ? ": " + LAW[T.LAW_STATUS[code] || "none"][1] : "");
+    if (S.mview === "carib" && S.mlayer === "news") return nm + (code ? ": " + (newsCounts()[code] || 0) + " headline(s) in the last 60 days" : "");
+    return nm + ": " + (rec ? rec.v + "% of schools (" + rec.y + ")" : "no data reported");
+  }
+  function mapSVG() {
+    var g = S.geo[S.mview === "carib" ? "carib" : "world"], focusable = S.mview === "carib";
+    return '<svg class="worldmap" viewBox="0 0 ' + g.w + " " + g.h + '" role="group" aria-label="' + (S.mview === "carib" ? "Map of the Caribbean" : "World map") + '"><rect width="' + g.w + '" height="' + g.h + '" fill="#bfe3ee"/>' +
+      g.countries.map(function (c) {
+        var code = codeByM49(c.id), lab = mapLabel(c.id, c.n), active = focusable && code;
+        return '<path d="' + c.d + '" fill="' + mapFill(c.id) + '" stroke="' + (code ? "#0a1f44" : "#8a8f99") + '" stroke-width="' + (code ? (S.mview === "carib" ? 1.4 : .9) : .4) + '"' + (c.id ? ' data-mid="' + E(c.id) + '"' : "") + (active ? ' tabindex="0" role="button" class="hot" aria-label="' + E(lab) + '"' : "") + (S.msel && code === S.msel ? ' data-sel="1"' : "") + "><title>" + E(lab) + "</title></path>";
+      }).join("") + "</svg>";
+  }
+  function mapLegend() {
+    if (S.mview === "carib" && S.mlayer === "law") return Object.keys(LAW).map(function (k) { return '<span class="lg"><i data-c="' + LAW[k][0] + '"></i>' + E(LAW[k][1]) + "</span>"; }).join("");
+    if (S.mview === "carib" && S.mlayer === "news") return [["#fff7d6", "None"], ["#ffe27a", "1–2"], ["#ffc914", "3–7"], ["#c98a00", "8 or more"]].map(function (x) { return '<span class="lg"><i data-c="' + x[0] + '"></i>' + x[1] + " headlines</span>"; }).join("");
+    return BUCKETS.map(function (b) { return '<span class="lg"><i data-c="' + b[2] + '"></i>' + b[3] + "</span>"; }).join("") + '<span class="lg"><i data-c="' + NODATA + '"></i>No data reported (not the same as zero)</span>';
+  }
+  function countryPanel(code) {
+    if (!code) return '<p class="hint">' + (S.mview === "carib" ? "Select a CARICOM country on the map (Tab and Enter work too) to see its profile." : "Hover over a country to see its figure. Switch to the Caribbean close-up to explore CARICOM countries.") + "</p>";
+    var c = T.COUNTRIES[code], id = T.M49[code], lv = S.mapd && S.mapd.data || {}, nc = newsCounts()[code] || 0;
+    var LVN = (S.mapd && S.mapd.levels) || { PRIMAR: "Primary", LOWSEC: "Lower secondary", UPPSEC: "Upper secondary" };
+    var sdg = ["PRIMAR", "LOWSEC", "UPPSEC"].map(function (L) { var r = (lv[L] || {})[id]; return "<li>" + E(LVN[L]) + ": " + (r ? r.v + "% (" + r.y + ")" : "no data reported") + "</li>"; }).join("");
+    return "<h3>" + E(c.name) + '</h3><p><strong>Disability law:</strong> ' + E(c.disability) + "</p><p><strong>Education:</strong> " + E(c.education) + "</p><p><strong>Schools with adapted infrastructure and materials (SDG 4.a.1):</strong></p><ul>" + sdg + "</ul><p><strong>Latest updates:</strong> " + nc + ' headline(s) in the last 60 days. <a href="#/news">Read them →</a></p><div class="btnrow"><button class="btn small sun" data-action="usecountry" data-k="' + code + '">Use ' + E(c.name) + ' guidance in Tallawah</button></div>';
+  }
+  V.map = function () {
+    if (!S.geo || S.mapd === null) {
+      var pending = 2, done = function () { if (--pending === 0 && /^#\/map/.test(location.hash)) keepScroll(route); };
+      if (!S.geo) loadJSON("assets/data/geo.json", function (g) { S.geo = g || { failed: true }; done(); }); else pending--;
+      if (S.mapd === null) loadJSON("assets/data/map.json", function (m) { S.mapd = m || { data: {}, levels: {}, failed: true }; done(); }); else pending--;
+      if (!S.news) loadNews(function () { });
+      return '<section class="paper"><p>Loading the map…</p></section>';
+    }
+    if (S.geo.failed) return '<section class="paper"><p>The map could not be loaded just now. Check your internet connection and try again.</p></section>';
+    var lv = (S.mapd.data || {})[S.mlevel] || {}, ids = Object.keys(lv), vals = ids.map(function (k) { return lv[k].v; }).sort(function (a, b) { return a - b; });
+    var median = vals.length ? vals[Math.floor(vals.length / 2)] : null;
+    var carib = T.COUNTRY_ORDER.map(function (k) { return { k: k, r: lv[T.M49[k]] }; });
+    var withData = carib.filter(function (x) { return x.r; }).length;
+    var lvlOpts = Object.keys(S.mapd.levels || { PRIMAR: "Primary", LOWSEC: "Lower secondary", UPPSEC: "Upper secondary" }).map(function (k) { return '<option value="' + k + '"' + (k === S.mlevel ? " selected" : "") + ">" + E((S.mapd.levels || {})[k] || k) + "</option>"; }).join("");
+    var rows = ids.map(function (k) { return { id: k, n: lv[k].n, v: lv[k].v, y: lv[k].y, c: codeByM49(k) }; }).sort(function (a, b) { return b.v - a.v; });
+    var showSDG = !(S.mview === "carib" && S.mlayer !== "sdg");
+    return '<section class="paper blue"><p class="kicker">Inclusive education map</p><h2>How ready are schools for learners with disabilities?</h2><p>The world view shows the latest share of schools with <strong>adapted infrastructure and materials for students with disabilities</strong> (SDG indicator 4.a.1), as reported by countries to the UNESCO Institute for Statistics. The Caribbean close-up adds each CARICOM country\'s disability-law status and recent news activity from Tallawah. The data refreshes automatically every 48 hours.</p>' +
+      '<div class="grid3"><div class="fld"><label for="mview">View</label><select id="mview" data-ui="mview"><option value="world"' + (S.mview === "world" ? " selected" : "") + '>World</option><option value="carib"' + (S.mview === "carib" ? " selected" : "") + ">Caribbean close-up</option></select></div>" +
+      (S.mview === "carib" ? '<div class="fld"><label for="mlayer">Show</label><select id="mlayer" data-ui="mlayer"><option value="law"' + (S.mlayer === "law" ? " selected" : "") + '>Disability law status</option><option value="sdg"' + (S.mlayer === "sdg" ? " selected" : "") + '>Schools with adapted infrastructure (SDG 4.a.1)</option><option value="news"' + (S.mlayer === "news" ? " selected" : "") + ">News activity (last 60 days)</option></select></div>" : "") +
+      (showSDG ? '<div class="fld"><label for="mlevel">Education level</label><select id="mlevel" data-ui="mlevel">' + lvlOpts + "</select></div>" : "") + "</div></section>" +
+      '<section class="paper mapwrap"><div class="mapgrid"><div>' + mapSVG() + '<div class="legend" aria-label="Legend">' + mapLegend() + '</div></div><div id="mpanel" aria-live="polite">' + countryPanel(S.msel) + "</div></div>" +
+      '<p class="hint">' + (S.mapd.generated ? "Data checked " + E(T.fmtDate(S.mapd.generated.slice(0, 10))) + ". " : "The first data download is on its way; the map fills in after the next automatic update. ") + "Source: " + E(S.mapd.source || "UN SDG Global Database") + ". Country boundaries from Natural Earth (via world-atlas); boundaries do not imply any judgement on legal status. Small islands may be hard to see on the world view: use the Caribbean close-up or the table.</p></section>" +
+      '<div class="grid3"><div class="stat"><b>' + ids.length + "</b>countries with data (" + E((S.mapd.levels || {})[S.mlevel] || "") + ')</div><div class="stat"><b>' + (median != null ? median + "%" : "—") + '</b>median share of schools</div><div class="stat"><b>' + withData + " / 12</b>CARICOM countries reporting</div></div>" +
+      '<section class="paper"><h3>Data table</h3><p>The same data as the map, for screen-reader users and for copying. CARICOM countries are highlighted.</p>' + (rows.length ? '<div class="tablewrap"><table><thead><tr><th>Country</th><th>% of schools</th><th>Year</th></tr></thead><tbody>' + rows.map(function (r) { return "<tr" + (r.c ? ' class="here"' : "") + "><td>" + E(r.c ? T.COUNTRIES[r.c].name : r.n) + "</td><td>" + r.v + "</td><td>" + r.y + "</td></tr>"; }).join("") + "</tbody></table></div>" : "<p>No figures yet for this level. They appear after the next automatic update.</p>") +
+      '<div class="callout"><strong>Reading the data well.</strong> Many countries, including several in the Caribbean, have not reported this indicator; grey means no data, not no schools. Definitions of "adapted" vary, and figures describe school facilities, not the quality of inclusion. Use alongside the Research & evidence database.</div></section>';
   };
 
   /* ---------- research hub ---------- */
@@ -567,7 +638,7 @@
   };
 
   /* ---------- router ---------- */
-  var NAV = [["#/", "⌂", "Home"], ["#/atlas", "◈", "Needs Atlas"], ["#/records", "✎", "Plans & records"], ["#/partnership", "♥", "Home–school partnership"], ["#/inclusion", "◐", "Removing barriers"], ["#/standards", "§", "Standards"], ["#/news", "✺", "Latest updates"], ["#/research", "◇", "Research & evidence"], ["#/international", "⊕", "International practice"], ["#/directory", "☎", "Services directory"], ["#/about", "ⓘ", "About & disclaimer"]];
+  var NAV = [["#/", "⌂", "Home"], ["#/atlas", "◈", "Needs Atlas"], ["#/records", "✎", "Plans & records"], ["#/partnership", "♥", "Home–school partnership"], ["#/inclusion", "◐", "Removing barriers"], ["#/standards", "§", "Standards"], ["#/news", "✺", "Latest updates"], ["#/map", "◍", "Inclusion map"], ["#/research", "◇", "Research & evidence"], ["#/international", "⊕", "International practice"], ["#/directory", "☎", "Services directory"], ["#/about", "ⓘ", "About & disclaimer"]];
   function route() {
     var h = location.hash || "#/", parts = h.slice(2).split("/"), html;
     var needsVault = ["plan", "coord", "doc", "summary"].indexOf(parts[0]) >= 0;
@@ -581,6 +652,7 @@
     else if (parts[0] === "about") html = V.about();
     else if (parts[0] === "research") html = V.research();
     else if (parts[0] === "news") html = V.news();
+    else if (parts[0] === "map") html = V.map();
     else if (parts[0] === "international") html = V.international();
     else if (parts[0] === "records") html = V.records();
     else if (parts[0] === "plan") html = V.plan(parts[1], parts[2]);
@@ -591,6 +663,7 @@
     var m = $("#main"); m.innerHTML = html;
     $$(".meter span[data-w]").forEach(function (s) { s.style.width = s.getAttribute("data-w") + "%"; });
     drawCharts();
+    $$(".legend i[data-c]").forEach(function (i) { i.style.background = i.getAttribute("data-c"); });
     if ($("#teaser")) loadNews(function (d) { var t = $("#teaser"); if (!t) return; var mine = d.items.filter(function (n) { return n.country === S.country || n.country === "CAR"; }); var top = (mine.length ? mine : d.items).slice(0, 4); t.innerHTML = top.length ? '<ul class="news">' + top.map(newsItem).join("") + "</ul>" : '<p class="hint">' + (d.failed ? "Updates could not be loaded just now." : "The first update is on its way.") + "</p>"; });
     var base = "#/" + (parts[0] === "need" ? "atlas" : ["plan", "coord", "doc", "summary"].indexOf(parts[0]) >= 0 ? "records" : parts[0]);
     $$("nav.rail a").forEach(function (a) { if (a.getAttribute("href") === base || (base === "#/" && a.getAttribute("href") === "#/")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
@@ -620,6 +693,7 @@
   document.addEventListener("change", function (e) {
     var t = e.target; touch();
     if (t.matches("[data-ui=audit]")) { var n = $$("[data-ui=audit]:checked").length, tot = T.AUDIT.length; $("#auditscore").textContent = n; $("#auditbar").style.width = Math.round(100 * n / tot) + "%"; $("#auditmsg").textContent = n >= 12 ? "A strong inclusive foundation. Keep reviewing with staff, students and families." : n >= 7 ? "Good foundations; choose two unticked items as next term's priorities." : "Start small: pick one item from each dimension and plan it with staff."; return; }
+    if (t.matches("[data-ui=mview], [data-ui=mlayer], [data-ui=mlevel]")) { S[t.getAttribute("data-ui")] = t.value; if (t.id === "mview") S.msel = ""; var mid = t.id; keepScroll(route); if ($("#" + mid)) $("#" + mid).focus(); return; }
     if (t.matches("[data-ui=nfc], [data-ui=nft]")) { S[t.getAttribute("data-ui")] = t.value; var nid = t.id; route(); $("#" + nid).focus(); return; }
     if (t.matches("[data-ui=rscope], [data-ui=rtype], [data-ui=rtopic]")) { S[t.getAttribute("data-ui")] = t.value; var fid = t.id; route(); $("#" + fid).focus(); return; }
     if (t.matches("[data-comp=domain]")) { S.composer.domain = t.value; S.composer.skill = ""; S.composer.criterion = ""; S.composer.measure = ""; route(); return; }
@@ -643,6 +717,10 @@
     var ps = $('[data-pstatus="' + i + '"]'); if (ps) ps.textContent = T.progress(g).status;
     drawCharts();
   }
+  document.addEventListener("keydown", function (e) {
+    var hot = e.target.closest && e.target.closest("path.hot");
+    if (hot && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); hot.dispatchEvent(new MouseEvent("click", { bubbles: true })); }
+  });
   document.addEventListener("submit", function (e) {
     if (e.target.id !== "vaultform") return; e.preventDefault();
     var pp = $("#pp").value, has = !!getEnv();
@@ -659,10 +737,13 @@
   });
   function afterUnlock() { $("#lockbtn").hidden = false; touch(); var h = location.hash; if (/^#\/(plan|coord|doc)/.test(h)) route(); else go("#/records"); }
   document.addEventListener("click", function (e) {
+    var hot = e.target.closest && e.target.closest("path.hot");
+    if (hot) { S.msel = codeByM49(hot.getAttribute("data-mid")); $$("path[data-sel]").forEach(function (p) { p.removeAttribute("data-sel"); }); hot.setAttribute("data-sel", "1"); $("#mpanel").innerHTML = countryPanel(S.msel); return; }
     var b = e.target.closest("[data-action]"); if (!b || b.tagName === "INPUT") return; touch();
     var a = b.getAttribute("data-action"), r = curRec();
     if (a === "area") { S.atlasArea = b.getAttribute("data-k"); route(); return; }
     if (a === "print") { window.print(); return; }
+    if (a === "usecountry") { setCountry(b.getAttribute("data-k")); toast("Now showing guidance for " + T.COUNTRIES[b.getAttribute("data-k")].name + "."); return; }
     if (a === "cite") { var rr0 = T.RESEARCH.filter(function (x) { return x.id === b.getAttribute("data-id"); })[0]; (navigator.clipboard ? navigator.clipboard.writeText(cite(rr0)) : Promise.reject()).then(function () { toast("Citation copied."); }, function () { toast(cite(rr0)); }); return; }
     if (a === "rcsv") { download("tallawah-caribbean-sen-research.csv", T.toCSV(T.RESEARCH.map(function (x) { return { id: x.id, type: x.type, year: x.year || "", scope: scopeLabel(x.scope), topics: x.topics.map(function (k) { return T.RESEARCH_TOPICS[k]; }).join("; "), title: x.title, who: x.who, summary: x.summary, use: x.use, url: x.url }; }), [{ key: "id", label: "ID" }, { key: "type", label: "Type" }, { key: "year", label: "Year" }, { key: "scope", label: "Scope" }, { key: "topics", label: "Topics" }, { key: "title", label: "Title" }, { key: "who", label: "Authors / organisation" }, { key: "summary", label: "Summary" }, { key: "use", label: "Use it" }, { key: "url", label: "Link" }]), "text/csv"); return; }
     if (a === "rjson") { download("tallawah-caribbean-sen-research.json", JSON.stringify({ name: "Tallawah Caribbean SEN research database", licence: "CC BY-NC-SA 4.0", generated: T.today(), records: T.RESEARCH }, null, 2)); return; }
