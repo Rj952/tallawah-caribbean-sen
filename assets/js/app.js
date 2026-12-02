@@ -92,7 +92,7 @@
       card("#/international", "International practice", "How Tallawah connects to UNESCO, UNICEF, WHO, the World Bank, CARICOM, the OECS and leading evidence organisations.") +
       card("#/standards", "Standards crosswalk", "Your country's laws, a 12-country Caribbean comparison, and England and the United States side by side.") +
       "</div>" +
-      '<section class="paper blue"><p class="kicker">Private by design</p><h3>No server. No AI. No tracking.</h3><p>Every page and every calculation runs inside your own browser. Student records never leave this device: they are encrypted with your passphrase (AES-256) before they are stored. There is no back end to break into, no account, no cost and no credits. You can download the whole tool and use it offline.</p></section>';
+      '<section class="paper blue"><p class="kicker">Private by design</p><h3>No server. No AI. No tracking.</h3><p>Every page and every calculation runs inside your own browser. Student records never leave this device: they are encrypted with your passphrase (AES-256) before they are stored. There is no back end to break into, no account, no cost and no credits. Use it free at its web address in any modern browser.</p></section>';
     function card(h, t, d) { return '<a class="tile" href="' + h + '"><span class="pip" aria-hidden="true">✦</span><span class="face"><strong>' + E(t) + "</strong>" + E(d) + "</span></a>"; }
   };
 
@@ -733,7 +733,9 @@
     window.addEventListener("hashchange", route);
     ["keydown", "pointerdown"].forEach(function (ev) { document.addEventListener(ev, touch, { passive: true }); });
     route(); disclaimerGate();
-    if ("serviceWorker" in navigator && $("link[rel=manifest]") && /^https:|^http:\/\/localhost/.test(location.href)) navigator.serviceWorker.register("sw.js").catch(function () { });
+    /* Tallawah is used online only: remove any offline copy saved by an earlier version. */
+    if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () { });
+    if (window.caches) caches.keys().then(function (ks) { ks.forEach(function (k) { if (/^tallawah-/.test(k)) caches.delete(k); }); }).catch(function () { });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })(window.Tallawah);

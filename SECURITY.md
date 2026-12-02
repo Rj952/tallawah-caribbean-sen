@@ -16,7 +16,7 @@ None. `Content-Security-Policy: connect-src 'none'` prevents the page from makin
 ## Other protections
 - All user text is HTML-escaped before rendering; no `eval`, no inline scripts or event handlers.
 - CSV exports prefix cells beginning with `= + - @` to prevent spreadsheet formula injection.
-- The service worker caches only the app's own static files.
+- Nothing is cached for offline use; the tool is used online at its web address.
 
 ## Limits (read these)
 - Anyone with access to an **unlocked** session can read the records. Lock before leaving the device.

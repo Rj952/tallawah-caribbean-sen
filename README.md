@@ -2,7 +2,7 @@
 
 *"Wi likkle but wi tallawah."* Small, but strong.
 
-Tallawah is a free, private, offline-capable planning guide for teachers, SEN coordinators and guidance counsellors who support children with special educational needs and disabilities across the Caribbean. It carries country guidance for the 12 English-speaking CARICOM member states: Antigua and Barbuda, The Bahamas, Barbados, Belize, Dominica, Grenada, Guyana, Jamaica, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, and Trinidad and Tobago. Created by **Dr. Rohan Jowallah**.
+Tallawah is a free, private, web-based planning guide for teachers, SEN coordinators and guidance counsellors who support children with special educational needs and disabilities across the Caribbean. It carries country guidance for the 12 English-speaking CARICOM member states: Antigua and Barbuda, The Bahamas, Barbados, Belize, Dominica, Grenada, Guyana, Jamaica, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, and Trinidad and Tobago. Created by **Dr. Rohan Jowallah**.
 
 **Use it now:** https://rj952.github.io/tallawah-caribbean-sen/
 
@@ -40,15 +40,12 @@ Because there is no back end, the code holds no secrets: publishing it does not 
 
 ## Use it
 
-- **Online:** https://rj952.github.io/tallawah-caribbean-sen/ (served by GitHub Pages from `main`). After the first visit it works offline and can be installed to a phone's home screen.
-- **Download:** click *Code → Download ZIP*, unzip, and open `index.html`, or use the single file `dist/tallawah-standalone.html`, which runs from a USB stick with no internet.
-- **Requirements:** a current version of Chrome, Edge, Firefox or Safari (desktop or mobile).
+- **Online only:** https://rj952.github.io/tallawah-caribbean-sen/ in any current browser (Chrome, Edge, Firefox or Safari, desktop or mobile). There is nothing to install or download.
 
 ## Develop
 
 ```bash
 node tests/engine.test.mjs      # engine, parser, audit, vault tests (no dependencies)
-python3 build.py                # rebuild dist/tallawah-standalone.html
 python3 -m http.server 8000     # preview at http://localhost:8000
 ```
 
