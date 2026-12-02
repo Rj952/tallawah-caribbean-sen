@@ -1,0 +1,196 @@
+/* Tallawah — Caribbean Research & Evidence database and international practice links.
+   Content written with AI assistance. Every link was found and checked by search in December 2026;
+   summaries are paraphrased. Suggest additions through the repository's issue forms. */
+(function (T) {
+  "use strict";
+  T.RESEARCH_TYPES = ["Research study", "Report", "Data and statistics", "Policy and strategy", "Practice guide", "Framework and commitment"];
+  T.RESEARCH_TOPICS = {
+    inclusion: "Inclusive education systems", teachers: "Teachers and training", policy: "Law and policy", data: "Data and measurement",
+    families: "Families and caregivers", early: "Early years and screening", autism: "Autism", vision: "Vision", reading: "Reading and literacy",
+    udl: "Universal Design for Learning", privacy: "Ethics and privacy", services: "Services and provision", rights: "Rights"
+  };
+  /* scope: "JM", "TT", ... country codes; "CAR" = Caribbean-wide; "LAC" = Latin America and the Caribbean; "INT" = international */
+  T.RESEARCH = [
+    /* ---------- Caribbean research studies ---------- */
+    { id: "r01", type: "Research study", scope: ["CAR", "AG", "DM", "GD", "KN", "LC", "VC"], year: 2005, topics: ["inclusion", "policy", "services"],
+      title: "Special and inclusive education in the Eastern Caribbean: policy, practice and provision", who: "Armstrong, Armstrong, Lynch and Severin. International Journal of Inclusive Education 9(1), 71–87",
+      summary: "A foundational study of how Eastern Caribbean states organised special and inclusive education: policy intentions, what happened in schools and what services existed.", use: "Background for any school or Ministry review of inclusion in the OECS.", url: "https://doi.org/10.1080/1360311042000302905" },
+    { id: "r02", type: "Research study", scope: ["CAR", "TT"], year: 2023, topics: ["inclusion", "data", "teachers"],
+      title: "Exploring indicators of inclusive education in Caribbean and international contexts: a systematised review", who: "Carrington-Blaides and Laptiste-Francis. Caribbean Curriculum 30, 63–85",
+      summary: "Reviews Caribbean and international literature to identify indicators for measuring inclusive education, using the Loreman framework, with attention to Trinidad and Tobago.", use: "Use the indicators to plan a school or district inclusion self-review alongside Tallawah's audit.", url: "https://journals.sta.uwi.edu/ojs/index.php/cc/article/view/8530" },
+    { id: "r03", type: "Research study", scope: ["CAR", "BB"], year: 2024, topics: ["privacy", "data"],
+      title: "Privacy in special and inclusive education research", who: "Mahon. Caribbean Educational Research Journal 9(1), 132–147 (UWI Cave Hill)",
+      summary: "Examines how studies of learners with special educational needs in the region protect privacy, noting the particular risk of identifying children in small Caribbean communities.", use: "Read before collecting or sharing data on learners; it supports Tallawah's privacy-first design.", url: "https://www2.cavehill.uwi.edu/fhe/education/deleted/articles/06-full-text-erin-mahon.aspx" },
+    { id: "r04", type: "Research study", scope: ["JM"], year: 2024, topics: ["inclusion", "teachers"],
+      title: "\"Come get these students\": teachers' and administrators' experiences in an inclusive secondary school in urban Jamaica", who: "Caribbean Journal of Education and Development 1(2)",
+      summary: "A qualitative case study of six teachers and four administrators. Staff wanted more professional development, differentiation skills and support teams to meet diverse needs.", use: "Discussion text for staff development on inclusive secondary practice.", url: "https://caribed.scholasticahq.com/article/126749-come-get-these-students-an-exploration-of-teachers-and-administrators-experiences-in-an-inclusive-secondary-school-setting-in-urban-jamaica.pdf" },
+    { id: "r05", type: "Report", scope: ["CAR"], year: 2017, topics: ["teachers", "services"],
+      title: "Baseline survey of teacher training for special needs education in the Caribbean", who: "Spencer-Ernandez and Edwards-Kerr. Ian Randle Publishers",
+      summary: "A regional baseline of how teachers are prepared for special needs education and what support they want from Ministries of Education.", use: "Evidence for planning teacher professional development and training partnerships.", url: "https://www.mona.uwi.edu/cop/sites/default/files/Baseline%20Survey%20-%20Teacher%20Training.pdf" },
+    { id: "r06", type: "Research study", scope: ["JM"], year: 2017, topics: ["teachers", "inclusion"],
+      title: "Inclusion in Jamaican primary schools: teachers' self-efficacy, attitudes and concerns", who: "Samms. Doctoral dissertation, Walden University",
+      summary: "Survey of 191 primary teachers across three parishes. Inclusion training and constructivist teaching predicted confidence for inclusive practice; a negative school climate reduced it.", use: "Supports investing in training and in a positive school climate, not only in resources.", url: "https://scholarworks.waldenu.edu/dissertations/3367/" },
+    { id: "r07", type: "Research study", scope: ["JM"], year: 2021, topics: ["autism", "early", "teachers"],
+      title: "Early childhood teachers' beliefs and practices about the inclusion of children with autism in Jamaica", who: "Bariffe and Pittas",
+      summary: "Explores early childhood teachers' attitudes to including autistic children and the in-service training they need.", use: "Useful for early childhood institutions planning autism-inclusive practice.", url: "https://pure.unic.ac.cy/en/publications/early-childhood-teachers-beliefs-and-practices-about-the-inclusio-2/" },
+    { id: "r08", type: "Research study", scope: ["JM", "CAR"], year: 2017, topics: ["autism", "early", "data"],
+      title: "The diagnosis of autism and autism spectrum disorder in low- and middle-income countries: experience from Jamaica", who: "Samms-Vaughan and colleagues. Autism",
+      summary: "Compares diagnosis using a widely available rating scale with gold-standard tools for 149 Jamaican children aged 2–8, informing how autism can be diagnosed where specialist tools are scarce.", use: "Background for understanding assessment reports and diagnostic delays in the region.", url: "https://doi.org/10.1177/1362361317698938" },
+    { id: "r09", type: "Research study", scope: ["TT"], year: 2010, topics: ["teachers", "policy"],
+      title: "Inclusive education policy implementation: implications for teacher workforce development in Trinidad and Tobago", who: "Johnstone",
+      summary: "Analyses a national teacher survey on knowledge, attitudes and resources for teaching students with disabilities, and sets out professional development priorities.", use: "Evidence for workforce planning in inclusion policy.", url: "https://experts.umn.edu/en/publications/inclusive-education-policy-implementation-implications-for-teache/" },
+    { id: "r10", type: "Research study", scope: ["TT"], year: 2018, topics: ["services", "families"],
+      title: "Special education services available in Trinidad and Tobago", who: "Charran. Texas Education Review 7(1), 116–129",
+      summary: "A parent survey (70 participants) finding that publicly funded special education services were incomplete and that many families paid privately for therapies.", use: "Evidence for the cost burden on families and the need for coordinated services.", url: "https://files.eric.ed.gov/fulltext/EJ1291253.pdf" },
+    { id: "r11", type: "Research study", scope: ["TT"], year: null, topics: ["rights", "policy", "inclusion"],
+      title: "Education for some? The exploration of inclusive education in Trinidad and Tobago", who: "Texas Education Review",
+      summary: "Reviews national law, policy and international commitments and argues that the right to inclusive education is not yet realised in practice.", use: "Rights-based reading for policy discussions.", url: "https://uwispace.sta.uwi.edu/items/902889ae-ae9e-4180-b313-1f09967494ca" },
+    { id: "r12", type: "Research study", scope: ["TT"], year: null, topics: ["vision", "teachers", "inclusion"],
+      title: "Teachers' perceptions of teaching a visually impaired student at CSEC level in an inclusive secondary school in Trinidad and Tobago", who: "UWI St Augustine (UWISpace)",
+      summary: "Explores how secondary teachers experienced including a blind or low-vision student preparing for CSEC.", use: "Practical insight for schools including a visually impaired student for the first time.", url: "https://uwispace.sta.uwi.edu/items/03c2df00-b07b-4a28-9118-5b42bf8dc2ce" },
+    { id: "r13", type: "Research study", scope: ["BS"], year: null, topics: ["teachers", "inclusion"],
+      title: "High-school teachers' attitudes toward inclusive education in The Bahamas (qualitative study)", who: "Open-access article (CORE)",
+      summary: "Explores teachers' views, worries and misconceptions about inclusion in Bahamian high schools, and recommendations.", use: "Discussion text for staff in Bahamian secondary schools.", url: "https://core.ac.uk/download/51087217.pdf" },
+
+    /* ---------- Caribbean and regional reports, data and policy ---------- */
+    { id: "p01", type: "Report", scope: ["CAR"], year: 2021, topics: ["inclusion", "data", "policy"],
+      title: "Inclusion and education in the Caribbean (All means all)", who: "UNESCO GEM Report, OREALC/UNESCO Santiago and SUMMA",
+      summary: "The Caribbean edition of the GEM inclusion report. It found that teenagers with disabilities in Trinidad and Tobago were less likely to attend school, and that most Caribbean laws still provide for separate settings rather than inclusive ones.", use: "Key regional evidence for advocacy and policy briefs.", url: "https://www.summaedu.org/wp-content/uploads/2025/05/375407eng.pdf" },
+    { id: "p02", type: "Report", scope: ["LAC"], year: 2020, topics: ["inclusion", "policy"],
+      title: "2020 Latin America and the Caribbean Report: Inclusion and education", who: "UNESCO GEM Report with OREALC/UNESCO Santiago and SUMMA",
+      summary: "Regional report with 29 case studies on exclusion, including disability and boys' education in Jamaica.", use: "Comparative evidence across the wider region.", url: "https://www.unesco.org/gem-report/en/publication/2020-latin-america-and-caribbean-report" },
+    { id: "p03", type: "Data and statistics", scope: ["LAC"], year: 2024, topics: ["data", "rights"],
+      title: "Children with disabilities in Latin America and the Caribbean: a statistical overview of their well-being", who: "UNICEF",
+      summary: "Cross-nationally comparable data on children with functional difficulties, drawn from household surveys using the Child Functioning Module.", use: "Source of comparable figures for proposals and reports.", url: "https://data.unicef.org/wp-content/uploads/2025/09/LAC-Disability-report-9_10_25.pdf" },
+    { id: "p04", type: "Practice guide", scope: ["LAC"], year: 2022, topics: ["inclusion", "data", "policy"],
+      title: "Towards inclusive education in Latin America and the Caribbean (booklet collection)", who: "UNICEF Latin America and Caribbean Regional Office",
+      summary: "Short booklets on definitions of disability, collecting data on child disability, financing inclusive education and related topics.", use: "Accessible briefings for school leaders and parent groups.", url: "https://www.unicef.org/lac/en/towards-inclusive-education-latin-america-and-caribbean" },
+    { id: "p05", type: "Report", scope: ["CAR", "AG", "DM", "GD", "KN", "LC", "VC"], year: 2017, topics: ["inclusion", "data"],
+      title: "Study of out-of-school children in the Eastern Caribbean", who: "UNICEF Office for the Eastern Caribbean Area",
+      summary: "Evidence on which children are out of school in the Eastern Caribbean and the barriers, including inadequate provision for some learners.", use: "Helps schools see disability alongside poverty and other exclusion factors.", url: "https://www.researchgate.net/publication/309643430_A_Study_of_Out_of_School_Children_in_the_Eastern_Caribbean_UNICEF_ECA_Report" },
+    { id: "p06", type: "Report", scope: ["CAR"], year: 2025, topics: ["inclusion", "services"],
+      title: "Learning through crisis: UNICEF education support across the Eastern Caribbean, 2020–2022", who: "UNICEF Eastern Caribbean",
+      summary: "Reviews education continuity across 12 countries and territories, and warns of persistent gaps in reaching children with disabilities.", use: "Lessons for disaster and emergency planning for learners with SEN.", url: "https://www.unicef.org/easterncaribbean/stories/learning-through-crisis-how-unicef-helped-keep-classrooms-connected-across-eastern" },
+    { id: "p07", type: "Data and statistics", scope: ["BZ"], year: 2024, topics: ["data"],
+      title: "Belize MICS 2024: child functioning statistical snapshot", who: "Statistical Institute of Belize with UNICEF",
+      summary: "National survey figures on children aged 2–17 with functional difficulty, by domain and group.", use: "Local data for Belize planning and proposals.", url: "https://sib.org.bz/wp-content/uploads/04_MICS_StatisticalSnapshot_ChildFunctioning.pdf" },
+    { id: "p08", type: "Report", scope: ["CAR", "GD", "JM", "LC", "TT"], year: 2025, topics: ["rights", "policy", "services"],
+      title: "Caribbean regional disability policy brief and country disability assessments", who: "Caribbean Development Bank",
+      summary: "Assessments in Grenada, Jamaica, Saint Lucia, and Trinidad and Tobago, summarised into short-, medium- and long-term priorities for disability inclusion.", use: "Evidence for funding proposals and national planning.", url: "https://www.caribank.org/sites/default/files/publication-resources/Regional%20Disability%20Assessment%20Policy%20Brief%20final.pdf" },
+    { id: "p09", type: "Report", scope: ["CAR"], year: 2018, topics: ["rights", "policy", "data"],
+      title: "Disability, human rights and public policy in the Caribbean: a situation analysis", who: "Jones and Serieux-Lubin. ECLAC Studies and Perspectives No. 64",
+      summary: "Situation analysis of persons with disabilities in the Caribbean, covering law, policy, census data and economic participation.", use: "Policy background and regional comparison.", url: "https://www.cepal.org/en/publications/43306-disability-human-rights-and-public-policy-caribbean-situation-analysis" },
+    { id: "p10", type: "Report", scope: ["LAC"], year: null, topics: ["data", "rights"],
+      title: "Persons with disabilities: from statistical visibility to the exercise of rights", who: "ECLAC (CELADE – Population Division)",
+      summary: "Regional sociodemographic picture of persons with disabilities, including education gaps, and the case for better statistics.", use: "Data context for reports and proposals.", url: "https://www.cepal.org/en/publications/82537-persons-disabilities-statistical-visibility-exercise-rights" },
+    { id: "p11", type: "Data and statistics", scope: ["LAC"], year: null, topics: ["data"],
+      title: "CEPALSTAT regional disability indicators", who: "ECLAC",
+      summary: "ECLAC's statistical database now carries a regional series of disability indicators.", use: "Look up current country indicators before citing figures.", url: "https://www.cepal.org/en/node/71679" },
+    { id: "p12", type: "Report", scope: ["CAR"], year: 2019, topics: ["rights", "policy", "data"],
+      title: "Regional Disability Index 2019", who: "UWI Centre for Disability Studies, Mona",
+      summary: "Scores Caribbean countries on measures taken to implement the rights of persons with disabilities, including legislation.", use: "Compare your country's progress with neighbours.", url: "https://cds.mona.uwi.edu/sites/default/files/Regional%20Disability%20Index%202019.pdf" },
+    { id: "p13", type: "Policy and strategy", scope: ["CAR"], year: 2017, topics: ["policy", "inclusion"],
+      title: "CARICOM Human Resource Development 2030 Strategy: Unlocking Caribbean Human Potential", who: "CARICOM Secretariat",
+      summary: "The regional education and human resource development strategy endorsed by CARICOM Heads of Government in 2017, built on equity and a seamless system from early childhood onwards.", use: "Link school inclusion plans to regional commitments.", url: "https://caricom.org/wp-content/uploads/HRD-STRATEGY-CARICOM-FEB.pdf" },
+    { id: "p14", type: "Policy and strategy", scope: ["CAR", "AG", "DM", "GD", "KN", "LC", "VC"], year: 2016, topics: ["policy", "inclusion"],
+      title: "OECS Education Sector Strategy 2012–2026", who: "Organisation of Eastern Caribbean States",
+      summary: "The OECS's overarching education strategy, which Member States use to align national plans. The OECS PEARL programme adds training for special education needs teachers.", use: "Align OECS school plans with regional priorities.", url: "https://planipolis.iiep.unesco.org/index.php/en/2016/oecs-education-sector-strategy-2012-2026" },
+    { id: "p15", type: "Policy and strategy", scope: ["CAR", "AG", "DM", "GD", "KN", "LC", "VC"], year: null, topics: ["teachers", "services"],
+      title: "OECS PEARL: Programme for Educational Advancement and Relevant Learning", who: "OECS (with partners including the Commonwealth of Learning)",
+      summary: "Regional programme improving early childhood and special education needs provision, including job-embedded professional development for SEN teachers.", use: "Find regional training opportunities for teachers.", url: "https://www.oecs.int/en/oecs-pearl-educational-advancement-and-relevant-learning" },
+    { id: "p16", type: "Policy and strategy", scope: ["LC"], year: 2023, topics: ["policy", "services"],
+      title: "Saint Lucia Special Needs Education Policy and Strategy", who: "Government of Saint Lucia, Department of Education",
+      summary: "National policy and strategy covering access to quality inclusive education, assessment and referral processes and stakeholder roles, aligned with the CRPD and the Cali Commitment.", use: "The reference policy for Saint Lucian schools.", url: "https://planipolis.iiep.unesco.org/sites/default/files/ressources/st-lucia-sen-policy-strategy-2023r15.11.23.pdf" },
+    { id: "p17", type: "Policy and strategy", scope: ["JM"], year: 2017, topics: ["policy", "services"],
+      title: "Policy on Special Education: Access, Equity and Relevance (revised April 2017)", who: "Ministry of Education, Jamaica",
+      summary: "Jamaica's special education policy draft, including provision in the least restrictive environment.", use: "Check current status with the Special Education Unit before citing.", url: "https://planipolis.iiep.unesco.org/sites/default/files/ressources/jamaica_policy_special_education.pdf" },
+    { id: "p18", type: "Policy and strategy", scope: ["JM"], year: 2014, topics: ["rights", "policy"],
+      title: "The Disabilities Act, 2014", who: "Parliament of Jamaica",
+      summary: "Jamaica's disability rights law, including education provisions; in force from 14 February 2022.", use: "The legal basis for reasonable accommodation in Jamaican schools.", url: "https://planipolis.iiep.unesco.org/sites/default/files/ressources/339_thedisabilitiesact.pdf" },
+    { id: "p19", type: "Practice guide", scope: ["JM"], year: 2023, topics: ["early", "services", "families"],
+      title: "Jamaica screening, referral and early intervention pathway (2023–2030)", who: "UNICEF Jamaica and partners",
+      summary: "Sets out screening tools and referral pathways for young children, including school readiness assessment and the Ages and Stages Questionnaire adapted for Jamaica.", use: "Map where a young child should be referred and when.", url: "https://www.unicef.org/jamaica/media/6126/file/smUNICEFJamaica_Early%20Screening%20and%20Referral%20Pathways%20Strategy.pdf.pdf" },
+    { id: "p20", type: "Report", scope: ["CAR", "AG"], year: null, topics: ["data", "rights"],
+      title: "Disability in the Caribbean: a study of four countries", who: "Schmid, Vézina and Ebbeson. ECLAC Studies and Perspectives No. 7",
+      summary: "Socio-demographic analysis of persons with disabilities in four Caribbean countries, including Antigua and Barbuda.", use: "Historical baseline for country comparisons.", url: "https://repositorio.cepal.org/server/api/core/bitstreams/1117b053-b024-4e32-b3e7-9fb3c6c928c5/content" },
+
+    /* ---------- International guidance ---------- */
+    { id: "i01", type: "Practice guide", scope: ["INT"], year: 2017, topics: ["inclusion", "policy"],
+      title: "A guide for ensuring inclusion and equity in education", who: "UNESCO",
+      summary: "An assessment framework across four dimensions (concepts, policy statements, structures and systems, practices) to review how inclusive an education system is and plan improvements.", use: "Use with Tallawah's school self-review; its four dimensions fit a Ministry or district review.", url: "https://www.european-agency.org/sites/default/files/news/news-files/UNESCO%20guide.pdf" },
+    { id: "i02", type: "Framework and commitment", scope: ["INT"], year: 2019, topics: ["inclusion", "rights"],
+      title: "Cali Commitment to equity and inclusion in education", who: "UNESCO International Forum on Inclusion and Equity in Education, Cali",
+      summary: "Renewed the Salamanca commitment 25 years on, defining inclusion as making education settings places where everyone is valued and belongs.", use: "Cite in school inclusion policies; Saint Lucia's SEN policy draws on it.", url: "https://unesdoc.unesco.org/ark:/48223/pf0000372651" },
+    { id: "i03", type: "Report", scope: ["INT"], year: 2020, topics: ["inclusion", "policy", "data"],
+      title: "Global Education Monitoring Report 2020: Inclusion and education – All means all", who: "UNESCO",
+      summary: "Global evidence on exclusion with ten recommendations, including preparing all teachers to teach all students. Its PEER platform profiles each country's inclusion laws and policies.", use: "The global reference on inclusive education; PEER gives your country's profile.", url: "https://gem-report-2020.unesco.org/" },
+    { id: "i04", type: "Data and statistics", scope: ["INT"], year: 2021, topics: ["data"],
+      title: "Module on Child Functioning (UNICEF / Washington Group)", who: "UNICEF and the Washington Group on Disability Statistics",
+      summary: "Survey questions on functional difficulty for ages 2–4 and 5–17, recommended for SDG data disaggregation. Tallawah's functional profile uses the same everyday domains.", use: "Describe function in plain words rather than labels; understand MICS data.", url: "https://data.unicef.org/resources/module-on-child-functioning/" },
+    { id: "i05", type: "Practice guide", scope: ["INT"], year: 2022, topics: ["families", "autism", "early"],
+      title: "Caregiver Skills Training for families of children with developmental delays or disabilities", who: "World Health Organization",
+      summary: "A five-part package that teaches caregivers practical skills for engagement, communication, positive behaviour and daily living; designed to be delivered by non-specialists.", use: "A partnership resource for families when therapy is scarce or costly.", url: "https://www.who.int/teams/mental-health-and-substance-use/treatment-care/who-caregivers-skills-training-for-families-of-children-with-developmental-delays-and-disorders" },
+    { id: "i06", type: "Practice guide", scope: ["INT"], year: 2024, topics: ["inclusion", "policy"],
+      title: "Pathways to inclusion and equity: disability inclusion in education (approach paper)", who: "World Bank",
+      summary: "Guidance on making education systems and projects disability-inclusive, with a directory of key actors.", use: "Useful for Ministry and donor-funded project planning.", url: "https://openknowledge.worldbank.org/bitstreams/f09422fc-8619-48ba-af58-554547d46413/download" },
+    { id: "i07", type: "Practice guide", scope: ["INT"], year: 2020, topics: ["inclusion", "teachers"],
+      title: "Special educational needs in mainstream schools: guidance report", who: "Education Endowment Foundation (UK)",
+      summary: "Five evidence-based recommendations for mainstream schools, centred on high-quality teaching for all, understanding each pupil's needs, and careful deployment of teaching assistants.", use: "Matches Tallawah's tiered approach; use it to plan staff training.", url: "https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/send" },
+    { id: "i08", type: "Practice guide", scope: ["INT"], year: 2016, topics: ["reading"],
+      title: "Foundational skills to support reading for understanding in kindergarten through 3rd grade", who: "What Works Clearinghouse, Institute of Education Sciences (US)",
+      summary: "Four evidence-based recommendations for early reading: academic language, phonological awareness, decoding and fluent reading.", use: "Evidence base for Tier 1 and Tier 2 early reading in the Needs Atlas.", url: "https://ies.ed.gov/ncee/WWC/PracticeGuide/21" },
+    { id: "i09", type: "Practice guide", scope: ["INT"], year: 2022, topics: ["reading"],
+      title: "Providing reading interventions for students in grades 4–9", who: "What Works Clearinghouse, Institute of Education Sciences (US)",
+      summary: "Recommendations for older struggling readers, including building decoding of multisyllabic words and purposeful fluency practice, both rated as strongly evidenced.", use: "Evidence for reading intervention with upper primary and secondary learners.", url: "https://ies.ed.gov/ncee/wwc/Docs/practiceguide/WWC-OverviewReadingInterven4-9.pdf" },
+    { id: "i10", type: "Framework and commitment", scope: ["INT"], year: 2024, topics: ["udl", "inclusion"],
+      title: "Universal Design for Learning Guidelines 3.0", who: "CAST",
+      summary: "The July 2024 update of the UDL framework, adding emphasis on identity, belonging and barriers rooted in bias and systems of exclusion.", use: "The source for Tallawah's UDL section.", url: "https://udlguidelines.cast.org/" },
+    { id: "i11", type: "Framework and commitment", scope: ["INT"], year: 2021, topics: ["inclusion", "policy"],
+      title: "Key principles: supporting policy development and implementation for inclusive education", who: "European Agency for Special Needs and Inclusive Education",
+      summary: "Synthesises a decade of work into key principles for a whole system of inclusive education.", use: "A checklist for national or district inclusion policy.", url: "https://www.european-agency.org/sites/default/files/Key%20Principles%20%E2%80%93%20Supporting%20policy%20development%20and%20implementation%20for%20inclusive%20education.pdf" },
+    { id: "i12", type: "Report", scope: ["INT"], year: 2026, topics: ["inclusion", "rights"],
+      title: "Learning is For Everyone (LiFE): paving the pathway for inclusive education", who: "UNICEF Innocenti",
+      summary: "Participatory research on education systems that includes the voices of children with disabilities and notes accessibility challenges also documented in Latin America and the Caribbean.", use: "Recent evidence on the learner's voice in system change.", url: "https://www.unicef.org/innocenti/media/13256/file/UNICEF-Innocenti-LiFE-global-report-2026.pdf.pdf.pdf" }
+  ];
+
+  /* Organisations to connect with (international practice). */
+  T.ORGS = [
+    { name: "UNESCO", region: "International", what: "Leads SDG 4 on education. The GEM Report monitors inclusion; its 2017 guide and the 2019 Cali Commitment set the global direction.", caribbean: "UNESCO Cluster Office for the Caribbean (Kingston) and OREALC/UNESCO Santiago for the region.", url: "https://gem-report-2020.unesco.org/" },
+    { name: "UNICEF", region: "International", what: "Children's rights, child functioning data (MICS), inclusive education programmes and booklets.", caribbean: "Latin America and Caribbean Regional Office, the Eastern Caribbean office and country offices.", url: "https://www.unicef.org/lac/en/towards-inclusive-education-latin-america-and-caribbean" },
+    { name: "World Health Organization", region: "International", what: "Caregiver Skills Training for families; the ICF framework describing disability as an interaction between a person and their environment.", caribbean: "Works in the Americas with PAHO and Ministries of Health.", url: "https://www.who.int/teams/mental-health-and-substance-use/treatment-care/who-caregivers-skills-training-for-families-of-children-with-developmental-delays-and-disorders" },
+    { name: "World Bank", region: "International", what: "Inclusive Education Initiative and guidance on disability-inclusive education projects.", caribbean: "Funds education projects in OECS and other Caribbean states.", url: "https://www.worldbank.org/en/topic/socialsustainability/brief/inclusive-education-initiative-transforming-education-for-children-with-disabilities" },
+    { name: "ECLAC (Subregional Headquarters for the Caribbean)", region: "Regional", what: "Disability statistics and policy analysis for the Caribbean.", caribbean: "Based in Port of Spain.", url: "https://www.cepal.org/en/publications/43306-disability-human-rights-and-public-policy-caribbean-situation-analysis" },
+    { name: "Caribbean Development Bank", region: "Regional", what: "Disability assessments, policy briefs and inclusive infrastructure tools for Borrowing Member Countries.", caribbean: "Region-wide.", url: "https://www.caribank.org/node/11628" },
+    { name: "CARICOM Secretariat", region: "Regional", what: "The Human Resource Development 2030 Strategy guiding education across the Community.", caribbean: "Member States through COHSOD (Education).", url: "https://caricom.org/category/human-resource-development-2030-strategy/" },
+    { name: "OECS Commission", region: "Regional", what: "Education Sector Strategy, PEARL programme and a forthcoming regional inclusive education strategy.", caribbean: "OECS Member States.", url: "https://www.oecs.int/en/oecs-pearl-educational-advancement-and-relevant-learning" },
+    { name: "UWI Centre for Disability Studies", region: "Regional", what: "Caribbean disability research, training, advocacy, the Regional Disability Index and regional conferences.", caribbean: "UWI Mona, serving the region.", url: "https://cds.mona.uwi.edu/" },
+    { name: "European Agency for Special Needs and Inclusive Education", region: "International", what: "Open-access research, key principles and tools for inclusive education policy.", caribbean: "Its materials are adaptable to small Caribbean systems.", url: "https://www.european-agency.org/sites/default/files/KeyPrinciples-policybrief-EN.pdf" },
+    { name: "CAST", region: "International", what: "Universal Design for Learning Guidelines 3.0 and free professional learning.", caribbean: "Free online resources.", url: "https://udlguidelines.cast.org/" },
+    { name: "Education Endowment Foundation", region: "International", what: "Evidence summaries and guidance reports for schools, including SEN in mainstream schools.", caribbean: "Free downloads.", url: "https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/send" },
+    { name: "What Works Clearinghouse (IES)", region: "International", what: "Practice guides rating the strength of evidence for teaching approaches.", caribbean: "Free downloads.", url: "https://ies.ed.gov/ncee/WWC/PracticeGuide/21" }
+  ];
+
+  /* How Tallawah's features align with international practice. */
+  T.ALIGN = [
+    { feature: "Tiered support (Tier 1–3) in every Needs Atlas entry", source: "MTSS/RTI (US); graduated approach (England); EEF recommendation on high-quality teaching first", refs: ["i07", "i08"] },
+    { feature: "Functional profile in the plan (everyday domains, not labels)", source: "UNICEF / Washington Group Child Functioning Module; WHO ICF", refs: ["i04"] },
+    { feature: "School inclusion self-review", source: "UNESCO Guide for ensuring inclusion and equity (four dimensions); Index for Inclusion; European Agency key principles", refs: ["i01", "i11", "r02"] },
+    { feature: "Home–school partnership and family templates", source: "WHO Caregiver Skills Training; EEF; Epstein's framework", refs: ["i05", "i07"] },
+    { feature: "Universal Design for Learning", source: "CAST UDL Guidelines 3.0", refs: ["i10"] },
+    { feature: "Rights-based standards crosswalk", source: "CRPD Article 24; Cali Commitment; GEM 2020 recommendations", refs: ["i02", "i03"] },
+    { feature: "Privacy by design (no server, encrypted records)", source: "Caribbean research on privacy in SEN research; national data-protection laws", refs: ["r03"] },
+    { feature: "Teacher development focus", source: "Caribbean teacher-training baseline and attitude studies", refs: ["r05", "r06", "r09"] }
+  ];
+
+  /* UNICEF / Washington Group Child Functioning Module domains (ages 5–17), used descriptively. */
+  T.FUNCTION_DOMAINS = [
+    ["seeing", "Seeing (with glasses if used)"], ["hearing", "Hearing (with hearing aids if used)"], ["walking", "Walking / mobility"], ["selfcare", "Self-care (feeding, dressing)"],
+    ["communicating", "Being understood / understanding others"], ["learning", "Learning new things"], ["remembering", "Remembering"], ["concentrating", "Concentrating on an activity"],
+    ["change", "Accepting changes in routine"], ["behaviour", "Controlling own behaviour"], ["friends", "Making friends"], ["anxiety", "Seeming very anxious or worried"], ["mood", "Seeming very sad or depressed"]
+  ];
+  T.FUNCTION_LEVELS = ["No difficulty", "Some difficulty", "A lot of difficulty", "Cannot do at all"];
+
+  /* Map needs to research topics so each Atlas page shows relevant evidence. */
+  T.NEED_TOPICS = { dyslexia: ["reading"], dyscalculia: ["inclusion"], writing: ["reading"], autism: ["autism", "families"], slcn: ["early", "families"], intellectual: ["inclusion", "services"],
+    downsyndrome: ["early", "families"], vision: ["vision"], hearing: ["data", "inclusion"], context: ["inclusion", "data"], adhd: ["teachers"], semh: ["families"], trauma: ["rights"] };
+})(globalThis.Tallawah = globalThis.Tallawah || {});

@@ -5,7 +5,7 @@ import vm from "node:vm";
 import assert from "node:assert/strict";
 
 if (!globalThis.crypto) globalThis.crypto = webcrypto;
-for (const f of ["assets/js/data/needs.js", "assets/js/data/goals.js", "assets/js/data/guide.js", "assets/js/data/countries.js", "assets/js/engine.js"]) {
+for (const f of ["assets/js/data/needs.js", "assets/js/data/goals.js", "assets/js/data/guide.js", "assets/js/data/countries.js", "assets/js/data/research.js", "assets/js/engine.js"]) {
   vm.runInThisContext(readFileSync(new URL("../" + f, import.meta.url), "utf8"), { filename: f });
 }
 const T = globalThis.Tallawah;
@@ -106,5 +106,20 @@ await test("progress monitoring: aim line, on track, below aim, target reached",
   assert.match(T.progress({ data: [{ date: mid, value: 3 }] }).status, /1 data point/);
   const down = { baseNum: 10, targetNum: 2, baseDate: base, date: end, data: [{ date: mid, value: 5 }] };
   assert.equal(T.progress(down).status, "On track");
+});
+await test("research database: unique ids, https links, valid topics, scopes and alignment references", () => {
+  const ids = new Set();
+  assert.ok(T.RESEARCH.length >= 40);
+  for (const r of T.RESEARCH) {
+    assert.ok(!ids.has(r.id), "dup " + r.id); ids.add(r.id);
+    assert.match(r.url, /^https:\/\//, r.id);
+    assert.ok(T.RESEARCH_TYPES.includes(r.type), r.id + " type");
+    for (const t of r.topics) assert.ok(T.RESEARCH_TOPICS[t], r.id + " topic " + t);
+    for (const sc of r.scope) assert.ok(["CAR", "LAC", "INT"].includes(sc) || T.COUNTRIES[sc], r.id + " scope " + sc);
+    for (const f of ["title", "who", "summary", "use"]) assert.ok(r[f], r.id + " " + f);
+  }
+  for (const a of T.ALIGN) for (const id of a.refs) assert.ok(ids.has(id), "align ref " + id);
+  for (const o of T.ORGS) assert.match(o.url, /^https:\/\//);
+  assert.equal(T.FUNCTION_DOMAINS.length, 13);
 });
 console.log(`\n${passed} tests passed`);

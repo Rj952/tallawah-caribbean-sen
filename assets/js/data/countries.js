@@ -99,7 +99,7 @@
     LC: { name: "Saint Lucia", police: "999 or 911", currency: "EC$",
       report: { agency: "Department of Human Services (Division of Human Services and Family Affairs), with the police Vulnerable Persons Unit", line: "", note: VERIFY },
       disability: "No comprehensive disability act identified; CRPD obligations apply.",
-      education: "Ministry of Education special education services. Check current policy.",
+      education: "Special Needs Education Policy and Strategy (2023), Department of Education: access to quality inclusive education, assessment and referral processes.",
       child: "Child Care, Protection and Adoption Act 2018.",
       data: "Data Protection Act 2011 (brought into force in 2023).", dataShort: "Data Protection Act 2011",
       exams: "Common entrance / primary exit assessment and CXC examinations: apply early for special arrangements.",
@@ -122,7 +122,7 @@
     { name: "UN Convention on the Rights of Persons with Disabilities (CRPD), Article 24", note: "Right to inclusive education, reasonable accommodation and individualised support. Most CARICOM states have ratified it (Jamaica was the first country in the world to do so, in 2007); check your country's status." },
     { name: "UN Convention on the Rights of the Child", note: "Ratified by every CARICOM state. Articles 2, 12, 23, 28 and 29: non-discrimination, the child's voice, special care for disabled children, and education for full development." },
     { name: "Caribbean Examinations Council (CXC)", note: "CSEC, CAPE and other CXC examinations allow special arrangements for candidates with documented needs, applied for through the school by the published deadline." },
-    { name: "CARICOM and OECS education strategies", note: "Regional human resource development and education sector strategies commit member states to equity and inclusion. Use them alongside national policy." },
+    { name: "CARICOM HRD 2030 Strategy and OECS Education Sector Strategy", note: "The CARICOM Human Resource Development 2030 Strategy (endorsed 2017) and the OECS Education Sector Strategy commit member states to equity and inclusion; the OECS PEARL programme trains special education needs teachers. Use them alongside national policy." },
     { name: "Salamanca Statement (UNESCO, 1994) and SDG 4.5", note: "Inclusive regular schools as the most effective means of combating discrimination; equal access to education for persons with disabilities." }
   ];
 

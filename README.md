@@ -19,6 +19,9 @@ Tallawah is a free, private, offline-capable planning guide for teachers, SEN co
 | **SMART goal composer and progress monitoring** | 22 goal areas, ~70 observable skills with measures and criteria; flags vague verbs, missing numbers, dates and baselines. Record progress checks and see a chart against an aim line (on track / below the aim line / target reached). |
 | **Plan-quality audit** | Scores structure against IDEA (34 CFR §300.320–324), the SEND Code of Practice (England) and Caribbean policy and law. |
 | **Services coordination** | Per-learner ledger of referrals (with days waiting), contacts, meetings, documents and a merged timeline; cross-learner dashboard of overdue follow-ups, waiting lists and reviews due; CSV export; an **encrypted transfer file** when a child moves school or island. |
+| **Research & evidence database** | 45 verified entries: Caribbean studies (Jamaica, Trinidad and Tobago, The Bahamas, Barbados, OECS), regional reports and data (UNESCO GEM, UNICEF, ECLAC, CDB, UWI Centre for Disability Studies, CARICOM, OECS), national policies, and international guidance. Search and filter by country, type and topic; copy citations; download the whole database as CSV or JSON. Each Needs Atlas page shows related evidence. |
+| **International practice** | How Tallawah connects to UNESCO, UNICEF, WHO, the World Bank, ECLAC, CDB, CARICOM, the OECS, UWI, the European Agency, CAST, EEF and the What Works Clearinghouse, with a table showing which international guidance shapes each feature. |
+| **Functional profile** | Plans can describe a learner's everyday functioning using the 13 domains of the UNICEF / Washington Group Child Functioning Module (descriptive, not a screening test). |
 | **Partnership, barriers, standards** | Home–school partnership in Caribbean family life, meeting toolkit, parents' rights, templates; nine barrier types, UDL 3.0, school inclusion self-review; standards crosswalk; services directory. |
 
 ## Security and privacy model
@@ -49,7 +52,7 @@ python3 build.py                # rebuild dist/tallawah-standalone.html
 python3 -m http.server 8000     # preview at http://localhost:8000
 ```
 
-Content lives in `assets/js/data/` (`needs.js`, `goals.js`, `guide.js`, `countries.js`); the rule engine is `assets/js/engine.js`; the interface is `assets/js/app.js`.
+Content lives in `assets/js/data/` (`needs.js`, `goals.js`, `guide.js`, `countries.js`, `research.js`); the rule engine is `assets/js/engine.js`; the interface is `assets/js/app.js`.
 
 ## Standards drawn on
 

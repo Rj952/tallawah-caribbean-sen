@@ -4,7 +4,7 @@
   var E = T.esc, $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var VAULT_KEY = "tallawah.vault.v1", ACK_KEY = "tallawah.ack.v1", COUNTRY_KEY = "tallawah.country.v1", LOCK_MIN = 20;
   T.CONTENT_STATUS = "Content written with AI assistance.";
-  var S = { country: "JM", key: null, salt: null, data: null, saveTimer: null, idleTimer: null, composer: {}, coordTab: "services", atlasArea: "all", atlasQ: "" };
+  var S = { rq: "", rtype: "", rscope: "", rtopic: "", country: "JM", key: null, salt: null, data: null, saveTimer: null, idleTimer: null, composer: {}, coordTab: "services", atlasArea: "all", atlasQ: "" };
 
   /* ---------- country ---------- */
   function CC(r) { var k = (r && r.student && r.student.country) || S.country || "JM"; return T.COUNTRIES[k] || T.COUNTRIES.JM; }
@@ -88,6 +88,8 @@
       card("#/records", "Services coordination", "Log referrals, waiting times, contacts, meetings and documents so every service is tracked, traced and documented.") +
       card("#/partnership", "Home–school partnership", "Why it matters, Caribbean family realities, meeting toolkit, parents' rights and ready-to-use templates.") +
       card("#/inclusion", "Removing barriers", "Nine kinds of barrier with practical fixes, Universal Design for Learning, and a school inclusion self-review.") +
+      card("#/research", "Research & evidence", "A searchable database of Caribbean studies, reports, data and policies, plus international guidance from UNESCO, UNICEF, WHO and others.") +
+      card("#/international", "International practice", "How Tallawah connects to UNESCO, UNICEF, WHO, the World Bank, CARICOM, the OECS and leading evidence organisations.") +
       card("#/standards", "Standards crosswalk", "Your country's laws, a 12-country Caribbean comparison, and England and the United States side by side.") +
       "</div>" +
       '<section class="paper blue"><p class="kicker">Private by design</p><h3>No server. No AI. No tracking.</h3><p>Every page and every calculation runs inside your own browser. Student records never leave this device: they are encrypted with your passphrase (AES-256) before they are stored. There is no back end to break into, no account, no cost and no credits. You can download the whole tool and use it offline.</p></section>';
@@ -121,9 +123,18 @@
       '<div class="grid2"><div><h3>Classroom accommodations</h3>' + list(n.accommodations.classroom) + "</div><div><h3>Assessment accommodations</h3>" + list(n.accommodations.assessment) + "</div></div>" +
       '<h3>Barriers and how to remove them</h3><div class="tablewrap"><table><thead><tr><th>Barrier</th><th>Removal</th></tr></thead><tbody>' + n.barriers.map(function (b) { return "<tr><td>" + E(b.barrier) + "</td><td>" + E(b.removal) + "</td></tr>"; }).join("") + "</tbody></table></div>" +
       "<h3>Working with home</h3>" + list(n.home) +
+      evidenceFor(n) +
       "<h3>Related goal areas</h3><p>" + n.goalDomains.map(function (d) { return '<span class="badge sun">' + E(T.GOAL_DOMAINS[d].name) + "</span>"; }).join(" ") + "</p>" +
       '<div class="btnrow noprint"><a class="btn" href="#/atlas">Back to the atlas</a><button class="btn ghost" data-action="print">Print this page</button></div></section>';
   };
+
+  function evidenceFor(n) {
+    var tp = T.NEED_TOPICS[n.id] || ["inclusion"];
+    var hits = T.RESEARCH.filter(function (r) { return r.topics.some(function (t) { return tp.indexOf(t) >= 0; }); })
+      .sort(function (a, b) { var ac = a.scope.indexOf("INT") < 0 ? 1 : 0, bc = b.scope.indexOf("INT") < 0 ? 1 : 0; return bc - ac || (b.year || 0) - (a.year || 0); }).slice(0, 5);
+    if (!hits.length) return "";
+    return '<h3>Research and evidence</h3><ul class="evid">' + hits.map(function (r) { return '<li><a href="' + E(r.url) + '" target="_blank" rel="noopener noreferrer">' + E(r.title) + "</a> <span class=\"hint\">" + E(r.who) + (r.year ? ", " + r.year : "") + " · " + E(scopeLabel(r.scope)) + "</span></li>"; }).join("") + '</ul><p><a href="#/research">More in the Research & evidence database →</a></p>';
+  }
 
   V.standards = function () {
     var c = CC();
@@ -184,6 +195,46 @@
       "<li><strong>You are responsible for the data you enter.</strong> Collect only what is necessary, obtain consent, follow your school's policy and your country's data-protection law. Records stay on this device; if you forget your passphrase they cannot be recovered.</li>" +
       "<li>Provided free and 'as is', without warranty of any kind.</li></ul></div>";
   }
+
+  /* ---------- research hub ---------- */
+  var REPO = "https://github.com/Rj952/tallawah-caribbean-sen";
+  function scopeLabel(sc) { return sc.map(function (k) { return k === "CAR" ? "Caribbean" : k === "LAC" ? "Latin America & Caribbean" : k === "INT" ? "International" : (T.COUNTRIES[k] ? T.COUNTRIES[k].name : k); }).join(" · "); }
+  function cite(r) { return r.who + (r.year ? " (" + r.year + ")" : " (n.d.)") + ". " + r.title + ". " + r.url; }
+  function researchFilter() {
+    var q = norm(S.rq);
+    return T.RESEARCH.filter(function (r) {
+      if (S.rtype && r.type !== S.rtype) return false;
+      if (S.rtopic && r.topics.indexOf(S.rtopic) < 0) return false;
+      if (S.rscope === "mine" && r.scope.indexOf(S.country) < 0 && r.scope.indexOf("CAR") < 0) return false;
+      if (S.rscope && S.rscope !== "mine" && r.scope.indexOf(S.rscope) < 0) return false;
+      return !q || norm(r.title + " " + r.who + " " + r.summary + " " + r.use).indexOf(q) >= 0;
+    }).sort(function (a, b) { return (b.year || 0) - (a.year || 0); });
+  }
+  function researchCard(r) {
+    return '<article class="rcard"><p class="rmeta"><span class="badge">' + E(r.type) + '</span> <span class="badge sun">' + E(scopeLabel(r.scope)) + "</span> " + (r.year ? E(String(r.year)) : "") + "</p><h3>" + E(r.title) + '</h3><p class="hint">' + E(r.who) + "</p><p>" + E(r.summary) + "</p><p><strong>Use it:</strong> " + E(r.use) + '</p><div class="btnrow"><a class="btn small" href="' + E(r.url) + '" target="_blank" rel="noopener noreferrer">Open source ↗</a><button class="btn small ghost" data-action="cite" data-id="' + r.id + '">Copy citation</button></div></article>';
+  }
+  V.research = function () {
+    var items = researchFilter(), c = CC();
+    var sel = function (id, label, cur, opts) { return '<div class="fld"><label for="' + id + '">' + label + '</label><select id="' + id + '" data-ui="' + id + '"><option value="">All</option>' + opts.map(function (o) { return '<option value="' + E(o[0]) + '"' + (o[0] === cur ? " selected" : "") + ">" + E(o[1]) + "</option>"; }).join("") + "</select></div>"; };
+    var counts = { CAR: 0, INT: 0, nat: 0 }; T.RESEARCH.forEach(function (r) { if (r.scope.indexOf("INT") >= 0) counts.INT++; else if (r.scope.indexOf("CAR") >= 0 || r.scope.indexOf("LAC") >= 0) counts.CAR++; else counts.nat++; });
+    return '<section class="paper blue"><p class="kicker">Research & evidence</p><h2>The Caribbean evidence base, in one place.</h2><p>A searchable database of ' + T.RESEARCH.length + " studies, reports, data sources, policies and practice guides on special and inclusive education: " + counts.CAR + " regional, " + counts.nat + " country-specific and " + counts.INT + " international. Every entry links to its source. Summaries are short paraphrases; read the original before citing it.</p>" +
+      '<div class="grid2"><div class="fld"><label for="rq">Search</label><input id="rq" type="text" data-ui="rq" value="' + E(S.rq) + '" placeholder="e.g. autism, teachers, Trinidad, data"></div>' +
+      sel("rscope", "Where", S.rscope, [["mine", c.name + " and Caribbean-wide"], ["CAR", "Caribbean-wide"], ["LAC", "Latin America & Caribbean"], ["INT", "International"]].concat(T.COUNTRY_ORDER.map(function (k) { return [k, T.COUNTRIES[k].name]; }))) +
+      sel("rtype", "Type", S.rtype, T.RESEARCH_TYPES.map(function (t) { return [t, t]; })) +
+      sel("rtopic", "Topic", S.rtopic, Object.keys(T.RESEARCH_TOPICS).map(function (k) { return [k, T.RESEARCH_TOPICS[k]]; })) + "</div>" +
+      '<div class="btnrow"><button class="btn sun small" data-action="rcsv">Download database (CSV)</button><button class="btn ghost small" data-action="rjson">Download database (JSON)</button><a class="btn ghost small" href="' + REPO + '/issues/new/choose" target="_blank" rel="noopener noreferrer">Suggest a source ↗</a></div></section>' +
+      '<p class="kicker onsea" aria-live="polite">' + items.length + " of " + T.RESEARCH.length + " entries</p>" +
+      '<div class="rgrid">' + (items.length ? items.map(researchCard).join("") : '<p class="paper">Nothing matches. Clear a filter or try another word.</p>') + "</div>" +
+      '<section class="paper"><h3>Research gaps the region still needs</h3><ul><li>Prevalence data: several countries have no national figures for autism, dyslexia or other needs. Researchers have said, for example, that Jamaica has no autism prevalence data because such studies are costly.</li><li>Outcome studies that follow learners with SEN after school, into work and further study.</li><li>Evaluations of interventions delivered in Caribbean classrooms, including in Creole-speaking contexts.</li><li>Studies that include the voices of disabled learners and their families.</li></ul><p>Teachers and researchers using Tallawah can help close these gaps. Plan any study with ethics approval and strong privacy protection.</p></section>';
+  };
+  V.international = function () {
+    var byId = {}; T.RESEARCH.forEach(function (r) { byId[r.id] = r; });
+    return '<section class="paper"><p class="kicker">International practice</p><h2>Connected to the global inclusion community.</h2><p class="lede">Tallawah draws on Caribbean law and research, and on the work of UNESCO, UNICEF, the World Health Organization, the World Bank and leading evidence organisations. This page shows who they are, what they offer Caribbean schools, and where their guidance shapes this tool.</p></section>' +
+      '<div class="rgrid">' + T.ORGS.map(function (o) { return '<article class="rcard"><p class="rmeta"><span class="badge">' + E(o.region) + "</span></p><h3>" + E(o.name) + "</h3><p>" + E(o.what) + '</p><p class="hint"><strong>In the Caribbean:</strong> ' + E(o.caribbean) + '</p><a class="btn small" href="' + E(o.url) + '" target="_blank" rel="noopener noreferrer">Visit ↗</a></article>'; }).join("") + "</div>" +
+      '<section class="paper"><h2>How Tallawah aligns with international practice</h2><div class="tablewrap"><table><thead><tr><th>In Tallawah</th><th>International practice</th><th>Sources</th></tr></thead><tbody>' +
+      T.ALIGN.map(function (a) { return "<tr><td><strong>" + E(a.feature) + "</strong></td><td>" + E(a.source) + "</td><td>" + a.refs.map(function (id) { var r = byId[id]; return r ? '<a href="' + E(r.url) + '" target="_blank" rel="noopener noreferrer">' + E(r.title) + "</a>" : ""; }).join("<br>") + "</td></tr>"; }).join("") + "</tbody></table></div></section>" +
+      '<section class="paper blue"><h2>Global commitments every Caribbean school can point to</h2>' + list(T.REGIONAL.map(function (x) { return x.name + ": " + x.note; })) + '<p><a href="#/research">Search the full Research & evidence database →</a></p></section>';
+  };
 
   /* ---------- vault views ---------- */
   V.records = function () {
@@ -271,6 +322,8 @@
     return "<p>Write what you have observed and measured. Then press <strong>Analyse notes</strong>: Tallawah scans for indicators, numbers, grade gaps, strengths and safeguarding words. It is keyword matching, not AI, and you decide what to keep.</p>" +
       field("Teacher observations and evidence", "present.notes", r, { type: "textarea", rows: 8, hint: "e.g. 'Reads at grade 2 level, 34 words correct per minute. Guesses words from the first letter. Strong in art and enjoys cricket. Gets up from seat often.'" }) +
       '<div class="btnrow"><button class="btn sun" data-action="analyse">Analyse notes</button></div><div id="analysis" aria-live="polite">' + (S.lastAnalysis && S.lastAnalysis.id === r.id ? S.lastAnalysis.html : "") + "</div>" +
+      "<h3>Functional profile</h3><p>Describe what the learner finds difficult in everyday terms, using the domains of the UNICEF / Washington Group Child Functioning Module. This describes function; it is not a screening test or a diagnosis.</p>" +
+      '<div class="grid2">' + T.FUNCTION_DOMAINS.map(function (d) { return field(d[1], "present.function." + d[0], r, { type: "select", options: T.FUNCTION_LEVELS }); }).join("") + "</div>" +
       "<h3>Present levels by area</h3><p>Describe current performance with data where possible. Leave blank any area that is not a concern.</p>" +
       L.map(function (x) { return field(x[1], "present.levels." + x[0], r, { type: "textarea", rows: 3 }); }).join("");
   };
@@ -449,6 +502,7 @@
       sec("1. The learner's voice, strengths and aspirations", "<h3>In the learner's words</h3>" + p(r.voice.child) + "<h3>Parent / carer views</h3>" + p(r.voice.parent) + "<h3>Strengths</h3>" + p(r.voice.strengths) + "<h3>Interests</h3>" + p(r.voice.interests) + "<h3>Aspirations</h3>" + p(r.voice.aspirations)) +
       sec("2. Background and assessments", p(st.reason) + p(st.assessments)) +
       sec("3. Present levels of performance", p(r.present.notes) + Object.keys(LV).filter(function (k) { return lv[k]; }).map(function (k) { return "<h3>" + LV[k] + "</h3>" + p(lv[k]); }).join("")) +
+      (function () { var f = (r.present.function || {}), rows = T.FUNCTION_DOMAINS.filter(function (d) { return f[d[0]] && f[d[0]] !== "No difficulty"; }); return rows.length ? sec("3a. Functional profile (Child Functioning Module domains)", "<table><thead><tr><th>Domain</th><th>Level</th></tr></thead><tbody>" + rows.map(function (d) { return "<tr><td>" + E(d[1]) + "</td><td>" + E(f[d[0]]) + "</td></tr>"; }).join("") + "</tbody></table>") : ""; })() +
       sec("4. Areas of need", "<ul>" + r.needs.map(needById).filter(Boolean).map(function (n) { return "<li>" + E(n.name) + " (" + E(T.AREAS[n.area].name) + ")</li>"; }).join("") + "</ul>") +
       sec("5. Measurable goals", r.goals.length ? r.goals.map(function (g, i) { return "<h3>Goal " + (i + 1) + ": " + E((T.GOAL_DOMAINS[g.domain] || {}).name || "") + "</h3><p><strong>" + E(T.composeGoal(g, nm)) + "</strong></p><p>Baseline: " + E(g.baseline || "—") + " · Status: " + E(g.status || "Not started") + "</p>" + (g.objectives ? "<p>Short-term objectives:<br>" + E(g.objectives).replace(/\n/g, "<br>") + "</p>" : "") + (g.progress ? "<p>Progress: " + E(g.progress) + "</p>" : ""); }).join("") : "<p><em>No goals.</em></p>") +
       sec("6. Provision", "<h3>Strategies and interventions</h3><table><thead><tr><th>Tier</th><th>Strategy</th><th>Who</th><th>How often</th></tr></thead><tbody>" + r.strategies.map(function (s) { return "<tr><td>" + E(s.tier) + "</td><td>" + E(s.text) + "</td><td>" + E(s.who || "") + "</td><td>" + E(s.freq || "") + "</td></tr>"; }).join("") + "</tbody></table>" +
@@ -482,7 +536,7 @@
   };
 
   /* ---------- router ---------- */
-  var NAV = [["#/", "⌂", "Home"], ["#/atlas", "◈", "Needs Atlas"], ["#/records", "✎", "Plans & records"], ["#/partnership", "♥", "Home–school partnership"], ["#/inclusion", "◐", "Removing barriers"], ["#/standards", "§", "Standards"], ["#/directory", "☎", "Services directory"], ["#/about", "ⓘ", "About & disclaimer"]];
+  var NAV = [["#/", "⌂", "Home"], ["#/atlas", "◈", "Needs Atlas"], ["#/records", "✎", "Plans & records"], ["#/partnership", "♥", "Home–school partnership"], ["#/inclusion", "◐", "Removing barriers"], ["#/standards", "§", "Standards"], ["#/research", "◇", "Research & evidence"], ["#/international", "⊕", "International practice"], ["#/directory", "☎", "Services directory"], ["#/about", "ⓘ", "About & disclaimer"]];
   function route() {
     var h = location.hash || "#/", parts = h.slice(2).split("/"), html;
     var needsVault = ["plan", "coord", "doc", "summary"].indexOf(parts[0]) >= 0;
@@ -494,6 +548,8 @@
     else if (parts[0] === "inclusion") html = V.inclusion();
     else if (parts[0] === "directory") html = V.directory();
     else if (parts[0] === "about") html = V.about();
+    else if (parts[0] === "research") html = V.research();
+    else if (parts[0] === "international") html = V.international();
     else if (parts[0] === "records") html = V.records();
     else if (parts[0] === "plan") html = V.plan(parts[1], parts[2]);
     else if (parts[0] === "coord") html = V.coord(parts[1]);
@@ -516,6 +572,7 @@
   function changed(r) { r.updated = T.today(); save(); }
   document.addEventListener("input", function (e) {
     var t = e.target; touch();
+    if (t.matches("[data-ui=rq]")) { S.rq = t.value; var p0 = t.selectionStart; route(); var n0 = $("#rq"); n0.focus(); n0.setSelectionRange(p0, p0); return; }
     if (t.matches("[data-ui=atlasq]")) { S.atlasQ = t.value; var pos = t.selectionStart; route(); var n = $("#atlasq"); n.focus(); n.setSelectionRange(pos, pos); return; }
     if (t.matches("[data-comp]")) {
       var k = t.getAttribute("data-comp");
@@ -530,6 +587,7 @@
   document.addEventListener("change", function (e) {
     var t = e.target; touch();
     if (t.matches("[data-ui=audit]")) { var n = $$("[data-ui=audit]:checked").length, tot = T.AUDIT.length; $("#auditscore").textContent = n; $("#auditbar").style.width = Math.round(100 * n / tot) + "%"; $("#auditmsg").textContent = n >= 12 ? "A strong inclusive foundation. Keep reviewing with staff, students and families." : n >= 7 ? "Good foundations; choose two unticked items as next term's priorities." : "Start small: pick one item from each dimension and plan it with staff."; return; }
+    if (t.matches("[data-ui=rscope], [data-ui=rtype], [data-ui=rtopic]")) { S[t.getAttribute("data-ui")] = t.value; var fid = t.id; route(); $("#" + fid).focus(); return; }
     if (t.matches("[data-comp=domain]")) { S.composer.domain = t.value; S.composer.skill = ""; S.composer.criterion = ""; S.composer.measure = ""; route(); return; }
     if (t.matches("[data-comp=skillpick]")) { var sk = T.GOAL_DOMAINS[S.composer.domain].skills[+t.value]; if (sk) { S.composer.skill = sk.s; S.composer.measure = sk.m; S.composer.criterion = sk.c; } route(); return; }
     if (t.matches("[data-action=toggleneed]")) { var r = curRec(), id = t.getAttribute("data-id"), i = r.needs.indexOf(id); if (t.checked && i < 0) r.needs.push(id); if (!t.checked && i >= 0) r.needs.splice(i, 1); $$('[data-action=toggleneed][data-id="' + id + '"]').forEach(function (x) { x.checked = t.checked; }); changed(r); return; }
@@ -571,6 +629,9 @@
     var a = b.getAttribute("data-action"), r = curRec();
     if (a === "area") { S.atlasArea = b.getAttribute("data-k"); route(); return; }
     if (a === "print") { window.print(); return; }
+    if (a === "cite") { var rr0 = T.RESEARCH.filter(function (x) { return x.id === b.getAttribute("data-id"); })[0]; (navigator.clipboard ? navigator.clipboard.writeText(cite(rr0)) : Promise.reject()).then(function () { toast("Citation copied."); }, function () { toast(cite(rr0)); }); return; }
+    if (a === "rcsv") { download("tallawah-caribbean-sen-research.csv", T.toCSV(T.RESEARCH.map(function (x) { return { id: x.id, type: x.type, year: x.year || "", scope: scopeLabel(x.scope), topics: x.topics.map(function (k) { return T.RESEARCH_TOPICS[k]; }).join("; "), title: x.title, who: x.who, summary: x.summary, use: x.use, url: x.url }; }), [{ key: "id", label: "ID" }, { key: "type", label: "Type" }, { key: "year", label: "Year" }, { key: "scope", label: "Scope" }, { key: "topics", label: "Topics" }, { key: "title", label: "Title" }, { key: "who", label: "Authors / organisation" }, { key: "summary", label: "Summary" }, { key: "use", label: "Use it" }, { key: "url", label: "Link" }]), "text/csv"); return; }
+    if (a === "rjson") { download("tallawah-caribbean-sen-research.json", JSON.stringify({ name: "Tallawah Caribbean SEN research database", licence: "CC BY-NC-SA 4.0", generated: T.today(), records: T.RESEARCH }, null, 2)); return; }
     if (a === "copy") { var tx = $("#" + b.getAttribute("data-target")).textContent; (navigator.clipboard ? navigator.clipboard.writeText(tx) : Promise.reject()).then(function () { toast("Copied."); }, function () { toast("Copy not available: select the text and copy it."); }); return; }
     if (a === "step") { var rr = r || rec(location.hash.split("/")[2]); go("#/plan/" + rr.id + "/" + b.getAttribute("data-n")); return; }
     if (a === "newrec") { var n = newRecord(); S.data.records.push(n); save(true); go("#/plan/" + n.id + "/1"); return; }

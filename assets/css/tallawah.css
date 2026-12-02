@@ -214,3 +214,16 @@ tr.here td { background: var(--sun-soft) !important; font-weight: 700; }
 .fld { min-width: 0; }
 .grid3 > .fld, .grid2 > .fld { align-self: end; }
 main > .btnrow .btn.ghost { color: var(--paper); border-color: var(--paper); }
+/* Research hub */
+.rgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.rcard { background: var(--paper); color: var(--ink); border: 3px solid var(--ink); border-radius: 12px; padding: 1rem 1.1rem; box-shadow: var(--shadow); display: flex; flex-direction: column; border-top: 10px solid var(--sun); }
+.rcard h3 { margin: .3rem 0 .2rem; font-size: 1.15rem; }
+.rcard p { margin: .35rem 0; }
+.rcard .btnrow { margin-top: auto; padding-top: .4rem; }
+.rcard a.btn.ghost, .rcard .btn.ghost { color: var(--ink); }
+.rmeta { margin: 0; }
+.rmeta .badge { margin-left: 0; margin-right: .25rem; }
+.evid li { margin-bottom: .45rem; }
+/* Keep the mobile nav strip from widening the page */
+nav.rail, main, .shell > * { min-width: 0; }
+@media (max-width: 860px) { nav.rail ol { max-width: 100%; } }
