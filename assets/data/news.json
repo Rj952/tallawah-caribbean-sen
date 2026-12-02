@@ -1,1 +1,102 @@
-{"generated": null, "next": null, "method": "Automated every 48 hours from public news headlines using keyword rules (no AI). Headlines, sources and links only.", "newThisRun": 0, "errors": [], "items": []}
+{
+ "generated": "2026-12-02T13:20:10Z",
+ "next": "2026-12-04T13:20:10Z",
+ "method": "Automated every 48 hours from public news headlines using keyword rules (no AI). Headlines, sources and links only.",
+ "newThisRun": 90,
+ "errors": [
+  "JM: HTTPError"
+ ],
+ "items": [
+  {
+   "title": "California Sued Over Law Halting Religious Special Education Funds",
+   "source": "Bloomberg Law News",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNVF9nODlCSTZjdld2T25zUEpQdGgzNW9GcDZaTU50eUlYYk9jUW5ncVZFTG1KVXIwSGRocEdFVXJWSm9GcWxoREZ5RWs5X3pwTXVESGpvcWVkUjI0RDYzdWkwUHpXUHFmV3VfcWpPeS1nNl9wb3J2Unp5LUhKVEZ6ZTdyRVBONWNDNUlKRG1qaHFPQ2d4OVZrMVZKODNMOGpieXVuZ2w2N0Z4bkla?oc=5",
+   "date": "2026-12-02T00:15:00Z",
+   "country": "TT",
+   "topics": [
+    "Policy and funding"
+   ]
+  },
+  {
+   "title": "Sports Ministry fully funds Black Wonders’ participation in 2026 Deaf AFCON",
+   "source": "3News",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOT3FPbmliMFlna1V6MEtBMUVUcXVlOGhJUEJPdVJqRzBTN2RMcGdyRUhXcHM1a21QWm9sOUduMFQxYTlEa3JzblNjUmYtcnlCaUpaVk5pSUJ2NmR0di1fc3EwSUM3RXYwQm5ULUw1VFMyMF95dG9JWXJ6Q3RBTTlQZUQ2d0Jka1A5U1dZUGV3NHJpUUQ1QlNjRmJ3?oc=5",
+   "date": "2026-12-01T16:43:52Z",
+   "country": "BB",
+   "topics": [
+    "Deaf and hearing",
+    "Policy and funding"
+   ]
+  },
+  {
+   "title": "Bringing a Caribbean classic to life with sign language",
+   "source": "Trinidad Guardian",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNR0FWMjhUSHJ6YmVWZjI4c0N4T2hoeXBYRlpMMjFfcVA5ZzN0c0xlamJKYVFRQmFZLWJZQ0dRSmFXVHR3X093LU5DOFZXb2piSWt5MGRES1lDM3V2Vjk4dmpGaVVWQllvdkVZVTh6N3RPRWc4MkJ4WHpGZDM5d1Y4M2xkUXNKd2pIaUVkQ0l6a0I5YUJwbzItU2wxczF3S094TURvRzdKeU1fNDN2Y3d6NVR3?oc=5",
+   "date": "2026-11-30T02:40:12Z",
+   "country": "TT",
+   "topics": [
+    "Deaf and hearing"
+   ]
+  },
+  {
+   "title": "Global Security Has No Room For Blind Spots: Why Taiwan Belongs In INTERPOL",
+   "source": "The Labour Spokesman",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPSkQ5dTRvcjJZeXZqM1c2dlpUZEsyUTBkQXNibmtYU3VobEdDYTlOVkoyeG1Tcnhjc29GTkxFRzYyYTMtLWFxT1hDQVJFbzhTRWR0WW9YX3lSQ0JRc3hHcWZldlFtdkhhRlppeDQ0MkVjM3lJQlg4QWZvNVpqSTF2Nk01ZHFtdjUtLVE2ODVfV2RJMTRhVGt6UTN5Q09QZnpLQ2NhMzRPQnFlUQ?oc=5",
+   "date": "2026-11-27T11:30:48Z",
+   "country": "KN",
+   "topics": [
+    "Blind and vision"
+   ]
+  },
+  {
+   "title": "National Town Hall Examines Barriers Facing Belizeans With Disabilities",
+   "source": "Love FM Belize",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQNU1mTzEtWG5nQXRWdThhcWp4cU9nTXVNRmstTmMzU0V2TEllc3JGczJpdm9va0h6Z1JXejJCTFNWRHdkWml0V3Y4NnRoa0poRjBUejRkSEdwcTVPcU44UGtSVXRPUW8tU2dzeVJDLWJTY3EyczhJRzZ2YS1NRHc4MEpRcFFhZXY4VUktUG04ZkJQbVBTcEE?oc=5",
+   "date": "2026-11-27T03:16:27Z",
+   "country": "BZ",
+   "topics": [
+    "Exams and access"
+   ]
+  },
+  {
+   "title": "America's missile stockpiles will take years to rebuild after Iran—and a watchdog warns the Pentagon has a blind spot",
+   "source": "Fortune",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPeHJnM3N5Tm5vTHhYcWNmdDJobWRGOThaOHVRVFhwQzkwZEc2MGtuWGdpbzJ6dl9oRTRsX0d2bGtIcjQ4eTZmeGN4Z2JMa1IwSE8zTjZfSktCV0ZpaXY4aEpERFVtcHRYNm1QX05CSXVvbllTN3prYjlfZVF4MWR3aWxORTI2MjluREFwZzVhN0ZoQ1E?oc=5",
+   "date": "2026-11-26T08:55:00Z",
+   "country": "KN",
+   "topics": [
+    "Blind and vision"
+   ]
+  },
+  {
+   "title": "Israeli–Italian Researchers Uncover Autism–Gut Connection, but Intensive Therapy Fails to Beat Standard Care",
+   "source": "TrialSite News",
+   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNRUsweWh5MDVWX3NiNm9oMUhFbnpLOHJ6OHBoTU02dWV6TU9PNVhvek80ZWJHbW1hODQ5YktyblVpd3h6dEFaV3lUQ2RrQjR6djd1UkUwVWEzdEFlaEJIbGFncGhGcXVSek5VcGJYVExtaWRPSnU1cGsyYlpZcG44NVNwel90VTVDc2dZYlBYZFdIUV9ZZ2dwTzZJSE9qNUE4Xy00RkFOZGpuN0gySHMza2N0N2FiVE9Gc1lyX0ZlZ1hZNFViaktHZ21RTElXNmRJYmp2Q2pkMmhTN2k0Yktr?oc=5",
+   "date": "2026-11-17T08:00:00Z",
+   "country": "VC",
+   "topics": [
+    "Autism"
+   ]
+  },
+  {
+   "title": "Miramar, NSU launch pilot program to support autism community",
+   "source": "Caribbean National Weekly",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOa0hBTXRRdTZ0RlI3MmxHMkNFUFZIZVJRRFFJbFNEWUlBcVpadjZJaEE2bTdwcUk2THN0YUxFcS1EbmgyNDRvcmFPMy1mdmNYSXJXTFZRMjhMSkJSY0ZuOUxyeUgtRXh1c29PYW1mTU9iSlpDWjh1VUlBbUl3d04yWW5VZlZCQTVpRmRFdm9hd1N4SFJmajltNDhnc2dKUFh2VVhZcGxidVZGdw?oc=5",
+   "date": "2026-10-29T07:00:00Z",
+   "country": "CAR",
+   "topics": [
+    "Autism"
+   ]
+  },
+  {
+   "title": "OECS endorses landmark disability assessment",
+   "source": "UNICEF",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQUS01Rm5PTXpVREhPRzVRVFdsTW1KS3AtRnM4RGtaNlp4ZXlFY2VmWm00dTA5SG9lV0ZIR1h3ZW5MYUpuWmFlZ3NHYmotcW5YMUM3TEdydTcwV0puLVVmZ2tBRHpYbTBDRHVSZk5CaXBZdXNuQ0N1M0ZZYXYwM2psMGdfYlplM3E2UnM0NWx2azk5amdBQ3Zn?oc=5",
+   "date": "2026-10-08T07:00:00Z",
+   "country": "KN",
+   "topics": [
+    "Inclusion and rights"
+   ]
+  }
+ ]
+}
