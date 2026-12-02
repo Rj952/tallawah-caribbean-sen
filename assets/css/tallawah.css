@@ -227,3 +227,8 @@ main > .btnrow .btn.ghost { color: var(--paper); border-color: var(--paper); }
 /* Keep the mobile nav strip from widening the page */
 nav.rail, main, .shell > * { min-width: 0; }
 @media (max-width: 860px) { nav.rail ol { max-width: 100%; } }
+/* Latest updates */
+.news { list-style: none; padding: 0; margin: 0; }
+.nitem { padding: .7rem 0; border-bottom: 2px dashed var(--line); display: grid; gap: .25rem; }
+.nitem a { font-weight: 700; font-size: 1.05rem; }
+.nitem .badge { margin-left: 0; }

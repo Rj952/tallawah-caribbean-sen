@@ -11,7 +11,10 @@ Tallawah is a static client-side application. It has no server, database, user a
 - There is no passphrase recovery by design. Users should keep encrypted backups.
 
 ## Data in transit
-None. `Content-Security-Policy: connect-src 'none'` prevents the page from making network requests. Fonts, scripts and styles load only from the same origin.
+Student data: none. `Content-Security-Policy: connect-src 'self'` lets the page request files only from its own site (it reads `assets/data/news.json` for Latest updates) and blocks every other connection. Fonts, scripts and styles load only from the same origin.
+
+## Latest updates collector
+A GitHub Actions job (`.github/workflows/news.yml`) runs every 48 hours on GitHub's servers. It reads public news headlines, applies keyword rules (`scripts/fetch_news.py`, no AI), and commits headlines, sources, dates and links only. It never touches student data.
 
 ## Other protections
 - All user text is HTML-escaped before rendering; no `eval`, no inline scripts or event handlers.

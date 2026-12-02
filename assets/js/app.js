@@ -4,7 +4,7 @@
   var E = T.esc, $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var VAULT_KEY = "tallawah.vault.v1", ACK_KEY = "tallawah.ack.v1", COUNTRY_KEY = "tallawah.country.v1", LOCK_MIN = 20;
   T.CONTENT_STATUS = "Content written with AI assistance.";
-  var S = { rq: "", rtype: "", rscope: "", rtopic: "", country: "JM", key: null, salt: null, data: null, saveTimer: null, idleTimer: null, composer: {}, coordTab: "services", atlasArea: "all", atlasQ: "" };
+  var S = { news: null, nfc: "", nft: "", rq: "", rtype: "", rscope: "", rtopic: "", country: "JM", key: null, salt: null, data: null, saveTimer: null, idleTimer: null, composer: {}, coordTab: "services", atlasArea: "all", atlasQ: "" };
 
   /* ---------- country ---------- */
   function CC(r) { var k = (r && r.student && r.student.country) || S.country || "JM"; return T.COUNTRIES[k] || T.COUNTRIES.JM; }
@@ -88,10 +88,12 @@
       card("#/records", "Services coordination", "Log referrals, waiting times, contacts, meetings and documents so every service is tracked, traced and documented.") +
       card("#/partnership", "Home–school partnership", "Why it matters, Caribbean family realities, meeting toolkit, parents' rights and ready-to-use templates.") +
       card("#/inclusion", "Removing barriers", "Nine kinds of barrier with practical fixes, Universal Design for Learning, and a school inclusion self-review.") +
+      card("#/news", "Latest updates", "Caribbean special education news, collected automatically every 48 hours and filtered by country and topic.") +
       card("#/research", "Research & evidence", "A searchable database of Caribbean studies, reports, data and policies, plus international guidance from UNESCO, UNICEF, WHO and others.") +
       card("#/international", "International practice", "How Tallawah connects to UNESCO, UNICEF, WHO, the World Bank, CARICOM, the OECS and leading evidence organisations.") +
       card("#/standards", "Standards crosswalk", "Your country's laws, a 12-country Caribbean comparison, and England and the United States side by side.") +
       "</div>" +
+      '<section class="paper" id="hometeaser"><p class="kicker">Latest updates · refreshed every 48 hours</p><h3>Special education news across the Caribbean</h3><div id="teaser"><p class="hint">Loading…</p></div><p><a href="#/news">See all updates →</a></p></section>' +
       '<section class="paper blue"><p class="kicker">Private by design</p><h3>No server. No AI. No tracking.</h3><p>Every page and every calculation runs inside your own browser. Student records never leave this device: they are encrypted with your passphrase (AES-256) before they are stored. There is no back end to break into, no account, no cost and no credits. Use it free at its web address in any modern browser.</p></section>';
     function card(h, t, d) { return '<a class="tile" href="' + h + '"><span class="pip" aria-hidden="true">✦</span><span class="face"><strong>' + E(t) + "</strong>" + E(d) + "</span></a>"; }
   };
@@ -195,6 +197,35 @@
       "<li><strong>You are responsible for the data you enter.</strong> Collect only what is necessary, obtain consent, follow your school's policy and your country's data-protection law. Records stay on this device; if you forget your passphrase they cannot be recovered.</li>" +
       "<li>Provided free and 'as is', without warranty of any kind.</li></ul></div>";
   }
+
+  /* ---------- latest updates (refreshed every 48 hours by GitHub Actions) ---------- */
+  function loadNews(cb) {
+    if (S.news) return cb(S.news);
+    if (!window.fetch || location.protocol === "file:") { S.news = { items: [], offline: true }; return cb(S.news); }
+    fetch("assets/data/news.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (d) { S.news = d && Array.isArray(d.items) ? d : { items: [] }; cb(S.news); }, function () { S.news = { items: [], failed: true }; cb(S.news); });
+  }
+  function ago(iso) { var d = Math.round((Date.now() - new Date(iso).getTime()) / 86400000); return d <= 0 ? "today" : d === 1 ? "yesterday" : d + " days ago"; }
+  function cname(code) { return code === "CAR" ? "Caribbean" : (T.COUNTRIES[code] || {}).name || code; }
+  function newsItem(n) {
+    return '<li class="nitem"><a href="' + E(n.url) + '" target="_blank" rel="noopener noreferrer nofollow">' + E(n.title) + ' ↗</a><span class="hint">' + E(n.source) + " · " + E(T.fmtDate(String(n.date).slice(0, 10))) + " (" + E(ago(n.date)) + ') · <span class="badge sun">' + E(cname(n.country)) + "</span>" + (n.topics || []).map(function (t) { return ' <span class="badge">' + E(t) + "</span>"; }).join("") + "</span></li>";
+  }
+  V.news = function () {
+    var d = S.news;
+    if (!d) { loadNews(function () { if (/^#\/news/.test(location.hash)) keepScroll(route); }); return '<section class="paper"><p>Loading the latest updates…</p></section>'; }
+    var topics = {}; d.items.forEach(function (n) { (n.topics || []).forEach(function (t) { topics[t] = 1; }); });
+    var items = d.items.filter(function (n) { return (!S.nfc || (S.nfc === "mine" ? (n.country === S.country || n.country === "CAR") : n.country === S.nfc)) && (!S.nft || (n.topics || []).indexOf(S.nft) >= 0); });
+    var codes = {}; d.items.forEach(function (n) { codes[n.country] = 1; });
+    var sel = function (id, label, cur, opts) { return '<div class="fld"><label for="' + id + '">' + label + '</label><select id="' + id + '" data-ui="' + id + '"><option value="">All</option>' + opts.map(function (o) { return '<option value="' + E(o[0]) + '"' + (o[0] === cur ? " selected" : "") + ">" + E(o[1]) + "</option>"; }).join("") + "</select></div>"; };
+    return '<section class="paper blue"><p class="kicker">Latest updates</p><h2>Special education news across the Caribbean.</h2><p>Recent headlines about special educational needs, disability and inclusion in Caribbean education, collected automatically <strong>every 48 hours</strong> from public news sources using keyword rules (no AI). Only headlines, sources and links are shown; each story belongs to its publisher.</p>' +
+      "<p><strong>Last updated:</strong> " + (d.generated ? E(T.fmtDate(d.generated.slice(0, 10))) + " (" + E(ago(d.generated)) + ")" : "the first update is on its way") + (d.next ? " · <strong>Next update:</strong> about " + E(T.fmtDate(d.next.slice(0, 10))) : "") + "</p>" +
+      '<div class="grid2">' + sel("nfc", "Country", S.nfc, [["mine", CC().name + " and Caribbean-wide"], ["CAR", "Caribbean-wide"]].concat(T.COUNTRY_ORDER.filter(function (k) { return codes[k]; }).map(function (k) { return [k, T.COUNTRIES[k].name]; }))) +
+      sel("nft", "Topic", S.nft, Object.keys(topics).sort().map(function (t) { return [t, t]; })) + "</div></section>" +
+      '<section class="paper">' + (d.failed ? "<p>Updates could not be loaded just now. Check your internet connection and try again.</p>" :
+        items.length ? '<p class="hint">' + items.length + " headline" + (items.length === 1 ? "" : "s") + ' from the last 60 days</p><ul class="news">' + items.map(newsItem).join("") + "</ul>" :
+        "<p>No headlines yet for this filter. The collector runs every 48 hours; quieter countries may have fewer stories.</p>") +
+      '<div class="callout">Headlines are gathered automatically and may occasionally include an item that is only loosely related. Inclusion is not an endorsement. Check the original story before you share or act on it. For policy and law, rely on official Ministry sources.</div></section>';
+  };
 
   /* ---------- research hub ---------- */
   var REPO = "https://github.com/Rj952/tallawah-caribbean-sen";
@@ -536,7 +567,7 @@
   };
 
   /* ---------- router ---------- */
-  var NAV = [["#/", "⌂", "Home"], ["#/atlas", "◈", "Needs Atlas"], ["#/records", "✎", "Plans & records"], ["#/partnership", "♥", "Home–school partnership"], ["#/inclusion", "◐", "Removing barriers"], ["#/standards", "§", "Standards"], ["#/research", "◇", "Research & evidence"], ["#/international", "⊕", "International practice"], ["#/directory", "☎", "Services directory"], ["#/about", "ⓘ", "About & disclaimer"]];
+  var NAV = [["#/", "⌂", "Home"], ["#/atlas", "◈", "Needs Atlas"], ["#/records", "✎", "Plans & records"], ["#/partnership", "♥", "Home–school partnership"], ["#/inclusion", "◐", "Removing barriers"], ["#/standards", "§", "Standards"], ["#/news", "✺", "Latest updates"], ["#/research", "◇", "Research & evidence"], ["#/international", "⊕", "International practice"], ["#/directory", "☎", "Services directory"], ["#/about", "ⓘ", "About & disclaimer"]];
   function route() {
     var h = location.hash || "#/", parts = h.slice(2).split("/"), html;
     var needsVault = ["plan", "coord", "doc", "summary"].indexOf(parts[0]) >= 0;
@@ -549,6 +580,7 @@
     else if (parts[0] === "directory") html = V.directory();
     else if (parts[0] === "about") html = V.about();
     else if (parts[0] === "research") html = V.research();
+    else if (parts[0] === "news") html = V.news();
     else if (parts[0] === "international") html = V.international();
     else if (parts[0] === "records") html = V.records();
     else if (parts[0] === "plan") html = V.plan(parts[1], parts[2]);
@@ -559,6 +591,7 @@
     var m = $("#main"); m.innerHTML = html;
     $$(".meter span[data-w]").forEach(function (s) { s.style.width = s.getAttribute("data-w") + "%"; });
     drawCharts();
+    if ($("#teaser")) loadNews(function (d) { var t = $("#teaser"); if (!t) return; var mine = d.items.filter(function (n) { return n.country === S.country || n.country === "CAR"; }); var top = (mine.length ? mine : d.items).slice(0, 4); t.innerHTML = top.length ? '<ul class="news">' + top.map(newsItem).join("") + "</ul>" : '<p class="hint">' + (d.failed ? "Updates could not be loaded just now." : "The first update is on its way.") + "</p>"; });
     var base = "#/" + (parts[0] === "need" ? "atlas" : ["plan", "coord", "doc", "summary"].indexOf(parts[0]) >= 0 ? "records" : parts[0]);
     $$("nav.rail a").forEach(function (a) { if (a.getAttribute("href") === base || (base === "#/" && a.getAttribute("href") === "#/")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     var h2 = $("h2", m); document.title = (h2 ? h2.textContent + " · " : "") + "Tallawah";
@@ -587,6 +620,7 @@
   document.addEventListener("change", function (e) {
     var t = e.target; touch();
     if (t.matches("[data-ui=audit]")) { var n = $$("[data-ui=audit]:checked").length, tot = T.AUDIT.length; $("#auditscore").textContent = n; $("#auditbar").style.width = Math.round(100 * n / tot) + "%"; $("#auditmsg").textContent = n >= 12 ? "A strong inclusive foundation. Keep reviewing with staff, students and families." : n >= 7 ? "Good foundations; choose two unticked items as next term's priorities." : "Start small: pick one item from each dimension and plan it with staff."; return; }
+    if (t.matches("[data-ui=nfc], [data-ui=nft]")) { S[t.getAttribute("data-ui")] = t.value; var nid = t.id; route(); $("#" + nid).focus(); return; }
     if (t.matches("[data-ui=rscope], [data-ui=rtype], [data-ui=rtopic]")) { S[t.getAttribute("data-ui")] = t.value; var fid = t.id; route(); $("#" + fid).focus(); return; }
     if (t.matches("[data-comp=domain]")) { S.composer.domain = t.value; S.composer.skill = ""; S.composer.criterion = ""; S.composer.measure = ""; route(); return; }
     if (t.matches("[data-comp=skillpick]")) { var sk = T.GOAL_DOMAINS[S.composer.domain].skills[+t.value]; if (sk) { S.composer.skill = sk.s; S.composer.measure = sk.m; S.composer.criterion = sk.c; } route(); return; }
