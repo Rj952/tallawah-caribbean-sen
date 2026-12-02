@@ -1,0 +1,15 @@
+name: Feedback on guidance content
+description: Suggest an improvement to a need, strategy, goal or template.
+labels: [content]
+body:
+  - type: input
+    id: where
+    attributes: { label: "Which page or section?" }
+    validations: { required: true }
+  - type: textarea
+    id: suggestion
+    attributes: { label: "Your suggestion and the evidence for it" }
+    validations: { required: true }
+  - type: markdown
+    attributes:
+      value: "Never include any information about a child or family in an issue."

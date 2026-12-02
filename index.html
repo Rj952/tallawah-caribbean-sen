@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Tallawah: a free special educational needs and IEP planning guide for Caribbean schools (12 CARICOM countries), aligned with UK and US standards. Runs entirely in your browser.">
+<meta name="theme-color" content="#041a3d">
+<title>Tallawah · SEN & IEP Planning Guide for Caribbean Schools</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/tallawah.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="banner-disc" id="bannerdisc" role="note">A planning guide, not a diagnostic or official tool. If a child may be at risk, report it to your national child-protection agency.</div>
+<header class="mast">
+  <div class="sunmark" aria-hidden="true">T</div>
+  <h1>Tallawah<small>SEN &amp; IEP planning guide for Caribbean schools · by Dr. Rohan Jowallah</small></h1>
+  <div class="mastctl"><label for="countrysel">Country</label><select id="countrysel"></select><button id="lockbtn" class="lockbtn" type="button" hidden>Lock records</button></div>
+</header>
+<svg class="tide" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 13 Q 50 0 100 13 T 200 13 T 300 13 T 400 13 T 500 13 T 600 13 T 700 13 T 800 13 T 900 13 T 1000 13 T 1100 13 T 1200 13"/></svg>
+<div class="shell">
+  <nav class="rail" id="rail" aria-label="Main"></nav>
+  <main id="main" tabindex="-1"><noscript><div class="paper">Tallawah needs JavaScript. Nothing is sent anywhere; all processing happens on your device.</div></noscript></main>
+</div>
+<footer class="site">Tallawah is free to use. No data leaves your device. Content: CC BY-NC-SA 4.0 · Code: MIT. <span id="live" class="sr" role="status" aria-live="polite"></span></footer>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="dlg" aria-labelledby="dlgh"></dialog>
+<script src="assets/js/data/needs.js"></script>
+<script src="assets/js/data/goals.js"></script>
+<script src="assets/js/data/guide.js"></script>
+<script src="assets/js/data/countries.js"></script>
+<script src="assets/js/engine.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

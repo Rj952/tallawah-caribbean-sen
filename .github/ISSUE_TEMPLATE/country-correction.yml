@@ -1,0 +1,25 @@
+name: Correct or add country information
+description: A law, reporting line, service or exam detail for a Caribbean country is wrong, out of date or missing.
+labels: [country-data]
+body:
+  - type: dropdown
+    id: country
+    attributes:
+      label: Country
+      options: [Antigua and Barbuda, The Bahamas, Barbados, Belize, Dominica, Grenada, Guyana, Jamaica, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, Trinidad and Tobago, Other]
+    validations: { required: true }
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change?
+      description: Quote what Tallawah says now and what it should say.
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes:
+      label: Official source (link or document)
+      description: A government, Ministry, statute or agency source, please.
+    validations: { required: true }
+  - type: markdown
+    attributes:
+      value: "Never include any information about a child or family in an issue."
