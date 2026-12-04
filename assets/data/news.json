@@ -1,12 +1,60 @@
 {
- "generated": "2026-12-02T13:24:52Z",
- "next": "2026-12-04T13:24:52Z",
+ "generated": "2026-12-04T07:10:15Z",
+ "next": "2026-12-06T07:10:15Z",
  "method": "Automated every 48 hours from public news headlines using keyword rules (no AI). Headlines, sources and links only.",
- "newThisRun": 22,
- "errors": [
-  "CAR: HTTPError"
- ],
+ "newThisRun": 50,
+ "errors": [],
  "items": [
+  {
+   "title": "Autism in SVG: SAS re-launches with urgent school push",
+   "source": "St Vincent Times",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQNTlPRUtTLUcxNy03SVRNRERGelZxNlFCSjdHSk44bXNqblN2eXFmQU5VWVV0ZF9SeHhvdWc3SWtkMmE3dHpaeFpEeF9jbzhXbzhIaDhjWThnMjV0dVFOb3lMYXhfU21MaTA2UE1kS3ktV3FmZWhMaUh2V0JkZnFVZUc2SUwtaUJKZVdRUzJR?oc=5",
+   "date": "2026-12-03T22:51:47Z",
+   "country": "VC",
+   "topics": [
+    "Autism"
+   ]
+  },
+  {
+   "title": "FOUR WOMEN WITH DISABILITIES SALUTED IN NATIONAL ADDRESS BY DEPUTY PM HANLEY",
+   "source": "SKNIS",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPQkk4SGVTYVNrbF9OQlNSVXJLVklBX0d4c1l0cnJGeUE1NVE3SGVTM2R6R3BQbWVZbzFSOTFMUlVRN0VwZ1lJYVVWcU5lVk9rNDhkZDloRkVLTWQ4aE9fWU1Bckd3akJqOFRBempxTHoyQ0RTUEdQNkxGYnZOSkpSV2FsbHRRUnNLb0FqWFAtMXE3bEM3bEpndWVBeGRMYkRPODR0RkVfQ1dNOENrT01VbGN2OA?oc=5",
+   "date": "2026-12-03T19:55:24Z",
+   "country": "KN",
+   "topics": [
+    "Inclusion and rights"
+   ]
+  },
+  {
+   "title": "A Caribbean call for disability rights implementation",
+   "source": "St. Lucia Times",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPYkNMMlZJRlRXWWlROFkxcWt0aFBXa19qMlU3Ymh1M3l6ZTR6LTV3bWZfemVEcnN3ZENVRWpmN2doZ1MxZGhUSDBHYnlLNUNfdDFYNmxDZ0F0OVdkSldybWFIbnV0YWhQaDd0MTE5RFRhaUxvdmw2UW1zb3IwS3pxaU5reVg0UkFOR2hZSm5ieWpGaEJoSVZ2NmV3?oc=5",
+   "date": "2026-12-03T14:19:16Z",
+   "country": "LC",
+   "topics": [
+    "Inclusion and rights"
+   ]
+  },
+  {
+   "title": "Gov’t boosts disability support, targets 5,000 jobs over five years",
+   "source": "Guyana Chronicle",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQVGZVLU1fTFhtR1k3SDRqR2o2VFR0YlRiY2FCZmE0eGFvUW8tMUc5WVdON3liVUJtSVlNTmkxXzNUYmE2Rm1aekNtWlBmcEtHX0thWWtRVDlfZkwwOE5EeURHMjB1Q240OXU2b0xkZVZIZDVjZW1IRmYxVHhJVlU5S0prdVhJUl9YVkZtSGd4SEx5X21oUVBsaWRZbmw5RkRvbHFHSWFSYw?oc=5",
+   "date": "2026-12-03T10:10:55Z",
+   "country": "GY",
+   "topics": [
+    "Inclusion and rights"
+   ]
+  },
+  {
+   "title": "Toledo Community College Promotes Inclusion Through Spelling Bee",
+   "source": "Love FM Belize",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxONmlrSEQxRWZpUmJVWTRQa2JiME9UQ3pIOVdGT3ZuYnVsSllwREFKV2hITXA4MFpEaWFnQ0kwQ2MzN1ZKUFA5OE9EbkwwTVNQYmRYT0U5QlhfYnprT3RvMVJBekcwS0RZRy1aNGQ5X0QtVWIzdGF6dEpMSVJFTDNjME1HMGgzR3dMSXFNSQ?oc=5",
+   "date": "2026-12-03T02:29:09Z",
+   "country": "BZ",
+   "topics": [
+    "Inclusion and rights"
+   ]
+  },
   {
    "title": "California Sued Over Law Halting Religious Special Education Funds",
    "source": "Bloomberg Law News",
@@ -15,6 +63,26 @@
    "country": "TT",
    "topics": [
     "Policy and funding"
+   ]
+  },
+  {
+   "title": "Mary Robinson talks about her time volunteering at Disabilities and Special Needs.mp4",
+   "source": "The Times and Democrat",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE96T09IOXFWeFpSc080bml4UnNBUk5FeVc3ckpaYUtkRGpjUmpvUjNOSHp5Z3JDNXFCaW9aQlk3MzJPWTZJaVEtSmxJTWJMMXkwSDkyRkhZNWg3MHZ6by14RkRLUzJrZ1BRMXhNTWxSZzd0eGx0dkNZ?oc=5",
+   "date": "2026-12-01T19:47:37Z",
+   "country": "AG",
+   "topics": [
+    "Inclusion and rights"
+   ]
+  },
+  {
+   "title": "November News Wrap: inclusive education for all in South Sudan",
+   "source": "Light for the World",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNY2JnTFVYZXVpTEN5aHFOS2lvMGUtcjZXTFNRRDZub0ltcWtMQVJOMGhIa1BnbU1VX2ZJal8xN0NLa0ctNm9GckNFbGtka2NxS1NhbjZKMm1PNWF6blMyX1RzLTBnVXZEVzJCQjJMVTdibUx3TGJSSU9odmlvVWZXWUlaRXI0UkpOd29LTlhwMUNOZHgtUlVZ?oc=5",
+   "date": "2026-12-01T19:00:14Z",
+   "country": "AG",
+   "topics": [
+    "Inclusion and rights"
    ]
   },
   {
