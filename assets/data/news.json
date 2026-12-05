@@ -1,10 +1,30 @@
 {
- "generated": "2026-12-04T07:10:15Z",
- "next": "2026-12-06T07:10:15Z",
+ "generated": "2026-12-05T18:48:15Z",
+ "next": "2026-12-07T18:48:15Z",
  "method": "Automated every 48 hours from public news headlines using keyword rules (no AI). Headlines, sources and links only.",
- "newThisRun": 50,
+ "newThisRun": 121,
  "errors": [],
  "items": [
+  {
+   "title": "Inspire to Empower a Change Foundation hosts 10th Christmas treat for special needs students",
+   "source": "Jamaica Observer",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNNXYtdG15TENZeWt6QmZ0ck5QelNNQTZOS0ZkSzQxRUduM2tnVGlrbjk3bnRNaWZvdzloNUdia19USGZENFJTWTByaXpla0dPbGNhTDE3NUJKNWxaUFdsb3dPSzVzT0ZaR2x4Sk1kbE5oRmg5YjZ5RzF6NUlWMFV5UllXUHYxTXNQWVV3WTU0clh6TVktYlp3SnZSbUR6dkRfdUVHV29FQkFzNFdYTEdjcXc5eFlVRU8xdnAxZjFPb3NlMmpCMmc?oc=5",
+   "date": "2026-12-04T19:20:43Z",
+   "country": "JM",
+   "topics": [
+    "Inclusion and rights"
+   ]
+  },
+  {
+   "title": "Specialised home in Mahaica for children with disabilities to open soon",
+   "source": "Guyana Chronicle",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQaGFVNThyam5rRUJLcC1xQUtvbGxsb3pTNy1qUUpJQlBiMDQwemphM2JNeVVMdV8tbDdEV0hfWW45WGFhbVJER1NyVEdVd2JUalREYkN0aFZLR3RjX2tESTFYUndTSFhDaUc4VmRxemIzS0owaVNiekVoZnNLaXVQS3JNVTZfTGV1R3NVQ01JM0xXMHNQMmFxVzFwU1NjZ1U3X19JNWNLRDdPV2dNTHNlYg?oc=5",
+   "date": "2026-12-04T09:55:41Z",
+   "country": "GY",
+   "topics": [
+    "Inclusion and rights"
+   ]
+  },
   {
    "title": "Autism in SVG: SAS re-launches with urgent school push",
    "source": "St Vincent Times",
