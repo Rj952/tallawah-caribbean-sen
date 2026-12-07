@@ -1,10 +1,40 @@
 {
- "generated": "2026-12-05T18:48:15Z",
- "next": "2026-12-07T18:48:15Z",
+ "generated": "2026-12-07T23:51:24Z",
+ "next": "2026-12-09T23:51:24Z",
  "method": "Automated every 48 hours from public news headlines using keyword rules (no AI). Headlines, sources and links only.",
- "newThisRun": 121,
+ "newThisRun": 123,
  "errors": [],
  "items": [
+  {
+   "title": "Amputee father goes the distance for autistic son",
+   "source": "Jamaica Star",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxONXpxdzBHeVFGN2pXS2gtT3A0ZGNYVloyNzkyaE5feE9fQy1nejhId1U5dWUwNDhCcDdtbTk2TVBpNUJBbFd1Q2EzeXBsd3VHMkJUdUMzVnJjSURsc0lZWHFzUTd1RlJHc0I1R1IxVnZUZnlhTmUydDJSY0FsQzFoX1FpN29mMk1kQVV6ZWtTVUhOUW5D?oc=5",
+   "date": "2026-12-07T05:07:29Z",
+   "country": "JM",
+   "topics": [
+    "Autism"
+   ]
+  },
+  {
+   "title": "JUTC Says It Has Sufficient Buses To Transport Students With Disabilities",
+   "source": "Radio Jamaica News Online",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQ0VYRl9lY1ZmQWNzYXpOSktMZV9HSXktMllXVjVNd2JfNzYxSlhYc25kUWhFU293aEVoRnZlTXN0M2lQV3lTUXdMd0drdEF0NHh0LTQ2ZDRiZm8zUEdaWFVyZDVKVWhON3d2Rkl2d01aeFFYZWw5QmdyeDJwRUh4UDdLaUMzeG5oQzU0QU5BWXlha01kZVpKYVdyeTJVZFltUDdWMmJFQy1aWG1NZDVmVUZnNU8?oc=5",
+   "date": "2026-12-05T19:07:30Z",
+   "country": "JM",
+   "topics": [
+    "Inclusion and rights"
+   ]
+  },
+  {
+   "title": "Most autism advice on TikTok is inaccurate, researcher finds",
+   "source": "CTV News",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNekhOTXdlLXdxejJ6NWJHWEZSakpENnZHbFRZU0Q1WXBSVnpzR2NUb18zbW5yc293SEFYamdxSTFORkRwX212MGNhVlk0UWdJMTZ4aGozNGNBdll3eEZoU1daX2JVd2NCY1Z1TDN4MFBiN1pCa3FudE5rdFRHbnM4Rms4eHFwUkFtZmdfaE9ETFRzV1FXWVU5VUxxWG5jT0h0TG9v?oc=5",
+   "date": "2026-12-04T22:46:07Z",
+   "country": "BS",
+   "topics": [
+    "Autism"
+   ]
+  },
   {
    "title": "Inspire to Empower a Change Foundation hosts 10th Christmas treat for special needs students",
    "source": "Jamaica Observer",
@@ -177,6 +207,16 @@
    ]
   },
   {
+   "title": "‘It’ll change your day’: Legally blind photographer finds beauty on random walks with camera",
+   "source": "CTV News",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNNFhKTXFDQnVrUkpFVURjNDRhOTNRcTdjUWdiT05jN1loUkMyWW5acWZxR0I2WTNEeTlSTzlWSE5pU1lTOEJKcUs3TEl3MkhLSDhjZk5RSHFnNEV2MGVaUnZlTWduQ1pGRzc5YU1qSy1xQVE0MTRPaGpPVXd2NlR2OTRTcWN5UGQ1Wk1MWXQ1c0pZdTNMYlpXTFhCS1IwSFhENE1jQmtZdUc4cTJNVnJCbS1PS3JKU2xJc0tZeVZ1RktPNG80N2Mwa19PWlkzWk5LaXVPWGdSRjJ6TzA3VFNYTE13?oc=5",
+   "date": "2026-11-26T08:00:00Z",
+   "country": "BS",
+   "topics": [
+    "Blind and vision"
+   ]
+  },
+  {
    "title": "Deaf Dance Company Archives",
    "source": "Jamaica Observer",
    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9aNlFnblQ0dEZCelpfdzhxTHQ0THJQa3JKdEJURUF5bW10V0NwdzVxT3k2ejhxaTFnSXdKLXhqNmViV3lxa3A3bVhXakZNbWpRYlY5N01hU3hjREViZW9xTjFCT1JrUQ?oc=5",
@@ -235,16 +275,6 @@
    "country": "CAR",
    "topics": [
     "Autism"
-   ]
-  },
-  {
-   "title": "OECS endorses landmark disability assessment",
-   "source": "UNICEF",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQUS01Rm5PTXpVREhPRzVRVFdsTW1KS3AtRnM4RGtaNlp4ZXlFY2VmWm00dTA5SG9lV0ZIR1h3ZW5MYUpuWmFlZ3NHYmotcW5YMUM3TEdydTcwV0puLVVmZ2tBRHpYbTBDRHVSZk5CaXBZdXNuQ0N1M0ZZYXYwM2psMGdfYlplM3E2UnM0NWx2azk5amdBQ3Zn?oc=5",
-   "date": "2026-10-08T07:00:00Z",
-   "country": "KN",
-   "topics": [
-    "Inclusion and rights"
    ]
   }
  ]
