@@ -1,10 +1,50 @@
 {
- "generated": "2026-12-07T23:51:24Z",
- "next": "2026-12-09T23:51:24Z",
+ "generated": "2026-12-10T00:56:43Z",
+ "next": "2026-12-12T00:56:43Z",
  "method": "Automated every 48 hours from public news headlines using keyword rules (no AI). Headlines, sources and links only.",
- "newThisRun": 123,
+ "newThisRun": 122,
  "errors": [],
  "items": [
+  {
+   "title": "Partnership brings autism & mental health services together",
+   "source": "Florida Weekly",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxONlBId1V5cVROSktjcVdPamdobjhhWUF4ZHpLMURFeXZpM0hmeXVHQXY3TzB1bTVfNWVtNXItUUsxeU9SMnFKcWxZUkxVbnJ5Y2NmTzJBQU5xMEJRREc1U3dZSi1wVUhfVjI3cENaZlR1STNrWnpkLVZmcHNHejVWN0hVX1gwQ0pPdVJaSjFOaHJWRUhwWExzTjJQUlhTdk5JYWx4QVgwdE00Q09vOWpReVY3SWFGUC04YnZhSzFqV2ZWUC1Yc0FtM1h5Q2NNNEFmMlR0MzBB?oc=5",
+   "date": "2026-12-09T21:00:00Z",
+   "country": "AG",
+   "topics": [
+    "Autism"
+   ]
+  },
+  {
+   "title": "Jordan secures $7.9mn Norwegian grant to support inclusive education",
+   "source": "IntelliNews",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOLUMyUEN5Y2dpZzlBR0V4QWtxVm00eEpRWldOSkJpVjZFd3paNGNpWWIwRmlJTHJfeTZhMFdEajRNRUF0bWgwZUpPTElSV2dxaGctZldQdW5TcXdZVzIzbWdnalo4d0pMVjdMTTdpOWI1NHM1QnhQLTZsanV2SmhKWjdjLWJCUWw5NE0wUC02cWh3OWVPT015VjRKSkE?oc=5",
+   "date": "2026-12-09T16:41:05Z",
+   "country": "TT",
+   "topics": [
+    "Inclusion and rights"
+   ]
+  },
+  {
+   "title": "CIBC Caribbean equips boys from Danny Williams School for the Deaf with social, financial skills",
+   "source": "Jamaica Observer",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPRDBiTHk2aG9zbU1HRDhKU3NuVnc4bHgzT2h1Ul9yUkFyVDZORVlmbWpRUElBT1Ezem1IdHdETlhpVjJldTVLOXJ3QWRyRTFraERIcEw1clZvUEl6X2gxMXpHbkg5TDFHT1d2eGFxM091NGtzNkRzRU11SU9WeEw5cTRtV1hOUVRIX1FFSjNqM1JtZGJjQmhWRUFxUlpmTE8tU05PakN0dnJ5QWpSUzhaU1AtNmZnbEpCLUJvQjFR?oc=5",
+   "date": "2026-12-09T08:04:29Z",
+   "country": "JM",
+   "topics": [
+    "Deaf and hearing"
+   ]
+  },
+  {
+   "title": "JTA to lead action tomorrow to bring awareness to state of early childhood, special education",
+   "source": "IRIE FM",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPN292cmxmaEpabG5SVTR4cmNPUlRZREc1ckRsSUZhSnFRYVhjclJpenNvc1Nja01UVS13Q0JyNDBMRHR2VWhUdWdkYnM4SG9VdW1HQkZvWHBWdGFrYWFsN1VUT1BhS181czhsaXRLbVFDS2wyRERyZXdfRU1TS3FSZndHRmpRYWIzWXJ0Sjg0cXAwdXdzTUVIcV9MNmxOM3p0cTQyYy1NdldsdjlfR2kzUnhR?oc=5",
+   "date": "2026-12-08T12:25:29Z",
+   "country": "JM",
+   "topics": [
+    "Early years"
+   ]
+  },
   {
    "title": "Amputee father goes the distance for autistic son",
    "source": "Jamaica Star",
