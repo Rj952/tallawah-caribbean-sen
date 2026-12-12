@@ -1,10 +1,20 @@
 {
- "generated": "2026-12-10T00:56:43Z",
- "next": "2026-12-12T00:56:43Z",
+ "generated": "2026-12-12T03:26:12Z",
+ "next": "2026-12-14T03:26:12Z",
  "method": "Automated every 48 hours from public news headlines using keyword rules (no AI). Headlines, sources and links only.",
- "newThisRun": 122,
+ "newThisRun": 115,
  "errors": [],
  "items": [
+  {
+   "title": "Documentary challenges views on disability",
+   "source": "Barbados Today",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQRjlmdnBVVEdDaFhCLS1kM25DWGllc3Yta0tWNWl5T3JFNUtuT1laei1BRjJLX2N6d2tPWFFNMHE2VzBaOEhSRDBCVUpYZTlSQzRnUG44cFROYkRrWmxTbEg0NTFEWmtBYTVpWjA4akdRUTM2R2lEeTlUblp0eEFWN0NtMmtFZw?oc=5",
+   "date": "2026-12-10T21:50:46Z",
+   "country": "BB",
+   "topics": [
+    "Inclusion and rights"
+   ]
+  },
   {
    "title": "Partnership brings autism & mental health services together",
    "source": "Florida Weekly",
