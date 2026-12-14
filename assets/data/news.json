@@ -1,10 +1,40 @@
 {
- "generated": "2026-12-12T03:26:12Z",
- "next": "2026-12-14T03:26:12Z",
+ "generated": "2026-12-14T01:57:27Z",
+ "next": "2026-12-16T01:57:27Z",
  "method": "Automated every 48 hours from public news headlines using keyword rules (no AI). Headlines, sources and links only.",
- "newThisRun": 115,
+ "newThisRun": 117,
  "errors": [],
  "items": [
+  {
+   "title": "Children with disabilities get treats for Christmas",
+   "source": "Jamaica Observer",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNWWI3OFdaeE9ob2k5ZnRVSFpISWNiUDNZdVVVTHRpVmFsdGRVOUpWQU1ZWmZ6aXloeEM0UVh0VG0yNWtMLWpGWWQ4dDBBVG1IZ1NwN2dBYTU2Q0hUbkpJYWU4akxHNllrdVY1cmUwTzVkVGlHcFA5OF9Sei00bENWLS1nUFlrb2NxRDNIYWpjZw?oc=5",
+   "date": "2026-12-12T20:24:39Z",
+   "country": "JM",
+   "topics": [
+    "Inclusion and rights"
+   ]
+  },
+  {
+   "title": "Ali announces $50,000 grant for people on disability register",
+   "source": "News Room Guyana",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPbHNEeWt2dXE3WXl6MkM3Sm10MW51TWF2eW5tV2xpcmgxa1g0SExtZWNIVmJmOWFjckw2X2IzUVJKalBicmJtWXRzdGxvdzFFdUlPWHVZUXlaQ3BabVFxbVZaaS1EQmtGYlVDUFJ2c3JzLU40X0MyU25VaVczMktudFUzNzdTN0FtR1JkWjFzNzVzbG9UV2c?oc=5",
+   "date": "2026-12-11T15:01:10Z",
+   "country": "GY",
+   "topics": [
+    "Inclusion and rights"
+   ]
+  },
+  {
+   "title": "Halifax Roundtable Examines How Artificial Intelligence Could Affect Jobs for People With Disabilities",
+   "source": "Wisevoter",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPWTQtWHZ1LWRXTzViM2U4a1N1N1pTdjFkYzJ3OTM2Tm9uQ1ZHMjRqaGF1aEtGWnpCcnhMVEk5YXFqeW9IeU5QYWMyRFhRUXhRT09ZOGVaT1hsejYyS2h4SkI2SG5YbEU1dXp3d2lpOEdmUzJtOHJEZ1JoLUNWSks5cEE2YzVWTUdfOFYxYlZvd0ZkN2ZZT3JRdEpFOHo?oc=5",
+   "date": "2026-12-10T22:49:37Z",
+   "country": "VC",
+   "topics": [
+    "Exams and access"
+   ]
+  },
   {
    "title": "Documentary challenges views on disability",
    "source": "Barbados Today",
