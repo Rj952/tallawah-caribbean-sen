@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-16T04:46:31Z",
- "next": "2026-12-18T04:46:31Z",
+ "generated": "2026-12-17T16:39:20Z",
+ "next": "2026-12-19T16:39:20Z",
  "method": "Automated every 48 hours from public news headlines using keyword rules (no AI). Headlines, sources and links only.",
- "newThisRun": 119,
+ "newThisRun": 114,
  "errors": [],
  "items": [
   {
