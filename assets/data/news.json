@@ -1,10 +1,21 @@
 {
- "generated": "2026-12-19T15:29:13Z",
- "next": "2026-12-21T15:29:13Z",
+ "generated": "2026-12-21T19:50:25Z",
+ "next": "2026-12-23T19:50:25Z",
  "method": "Automated every 48 hours from public news headlines using keyword rules (no AI). Headlines, sources and links only.",
- "newThisRun": 113,
+ "newThisRun": 111,
  "errors": [],
  "items": [
+  {
+   "title": "Inclusion without support: Are we failing our children and our teachers?",
+   "source": "Jamaica Gleaner",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQZERHazNyWnJ2TmVYdk1pZ3A3M1F2QnpGclVBbnc0empMWjVXbTQ1Zm02MzdDWHJzUG5XemRObkJCeTUwYXhxNFVnZEthM0h5dFA3QjdrRGF2Z3BwMVgtdmpkR082blpqV0FSZnc3U0tITnRVMUxYekltZGRWRGMxT2dqNlV2TGpFNVNDNVBlY3BtR3FfNGtKUWNRWmZxdkJncmxVZHlaQzBhY2toMVVQUG1IZ1E4Q0V1Y3NN?oc=5",
+   "date": "2026-12-21T06:07:09Z",
+   "country": "JM",
+   "topics": [
+    "Teachers and training",
+    "Inclusion and rights"
+   ]
+  },
   {
    "title": "St Kitts and Nevis Government Advances Inclusive Education Plans for 2027",
    "source": "NevisPages.com",
