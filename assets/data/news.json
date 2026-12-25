@@ -1,12 +1,20 @@
 {
- "generated": "2026-12-23T17:24:02Z",
- "next": "2026-12-25T17:24:02Z",
+ "generated": "2026-12-25T17:15:14Z",
+ "next": "2026-12-27T17:15:14Z",
  "method": "Automated every 48 hours from public news headlines using keyword rules (no AI). Headlines, sources and links only.",
- "newThisRun": 114,
- "errors": [
-  "BS: HTTPError"
- ],
+ "newThisRun": 111,
+ "errors": [],
  "items": [
+  {
+   "title": "From 14 Big Blinds to a Career-Best Win! Jiajun Xie Wins Record-Breaking QPC Winter Main Event for $233,015",
+   "source": "Spadepoker",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNemlwOTJBYm93N0tHdnNXemU3d3VuRTlXWVpkVGFWVV9wRVBaOEJDQlBMVDdHNTRVU3o4dGdJaVBleDlvX3NRbjFBYzZqRU52bmtsbjlEVXpjVTh6VzFuV1pETUFzdE9hMTFLbW0wTFZLMm1zWWZxdTd0NHF0ZUtkbkpHM2tDc3JxRGwwemg1MF9xQnJCQS1ZQ0Zodmo2WXNEQnJ5TlpvdFNFcXJHU1EwQVhqSDFZTnBJVmhVX20tcjBaUjlFUURsXzYwUXZZTmpENHBsbjBpTQ?oc=5",
+   "date": "2026-12-24T08:55:34Z",
+   "country": "BS",
+   "topics": [
+    "Blind and vision"
+   ]
+  },
   {
    "title": "Former Oxford hospice opened by Queen to become specialist autism research clinic",
    "source": "This Is Oxfordshire",
@@ -35,6 +43,16 @@
    "country": "TT",
    "topics": [
     "Autism"
+   ]
+  },
+  {
+   "title": "Heather Dubrow Asked a Friend's Boyfriend to Introduce Her to a Doctor. Now She and Terry Have Celebrated 30 Years Since Their Blind Date",
+   "source": "NewsBreak: Local News & Alerts",
+   "url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxPb0ZOOWRIRy02by1TbnVBOFljWDNvU2xpOGZGSUZRV2x1QlQ4RzBsOFlXZWJyU1pXdDFiMm9JVzFuWHpOZUJoeDZQeUVTRTI3aTJvMVp6ODZGVUdUdExERGZiS0dwbjgtYlB6R2JsaVh6UV9hZXQzaEp5QmpnbUJ6RjVqRm9GNkhIWjMyMVVlVFNNVzVwUmVfbXRTd3d0U293SG8tcnJnRmZNdzVWSWdESWdLM2NlQmdKbi1za3NBMGI2RVZ2Q0R3TkctNWkxa2VmejR3dDZSLUhXV3FTQW90cnRXMEtacW9WMmhuOUxDNXJ5TU01YmxUcHAwR21Ma2Q1S1NwTUZ1WkhOQXNEUnA1MWJabWJoeUZmZV8xU3hnMnlaTzZ3Wm04ZFJBTncxdw?oc=5",
+   "date": "2026-12-21T20:23:01Z",
+   "country": "BS",
+   "topics": [
+    "Blind and vision"
    ]
   },
   {
