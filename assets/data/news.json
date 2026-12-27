@@ -1,10 +1,30 @@
 {
- "generated": "2026-12-25T17:15:14Z",
- "next": "2026-12-27T17:15:14Z",
+ "generated": "2026-12-27T16:58:53Z",
+ "next": "2026-12-29T16:58:53Z",
  "method": "Automated every 48 hours from public news headlines using keyword rules (no AI). Headlines, sources and links only.",
- "newThisRun": 111,
+ "newThisRun": 114,
  "errors": [],
  "items": [
+  {
+   "title": "UNICEF to conduct in-depth disability assessment in Antigua and Barbuda",
+   "source": "Antigua News Room",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNTjRodmhPSmpBdnY3aGJUNjB5alpUX0lQSkg5cnMwdDNLVG8yNWlxN2wzVXliVHRwb0hscWd5V25sRWR6dURSckpkbXVIT3FMeUNDdkYzZWJvZkt6dUdTUXBaal9faTAteTNJenNfN1ZHSnpReXNjbjVFTk1WeUVoMUdVWktWdThqZmFmQmNENFJ4SndFNjBiYnVXYmVscXdIaWc?oc=5",
+   "date": "2026-12-27T13:45:00Z",
+   "country": "AG",
+   "topics": [
+    "Inclusion and rights"
+   ]
+  },
+  {
+   "title": "From silence to screen: Shahira finds her voice after autism diagnosis",
+   "source": "Trinidad Guardian",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPZTFFdGdnczJ6MG01eGx5ZVpBOHZkN2ZhOTA2Mi1uNEVGOTBaZUs2OTZjRHNRRnNpeWRmZnFocnk1dFpMRUxNdHFsS1Z5dGJER3paWEFOazVPQ1pGS0ZzZ2g0MUlNeVZfMHloR3ZGYWtzdk01cmh6MTNNYzBnTFpfSFU3c2o5REZpTk1KWS1kQ215LThkdUp2REoyOEVia1ZCTU5ZSFRrNFBDb2dqd3lXeFVTTVdkZFpOMTJnRHlrdGVMd2Zm?oc=5",
+   "date": "2026-12-25T23:08:33Z",
+   "country": "TT",
+   "topics": [
+    "Autism"
+   ]
+  },
   {
    "title": "From 14 Big Blinds to a Career-Best Win! Jiajun Xie Wins Record-Breaking QPC Winter Main Event for $233,015",
    "source": "Spadepoker",
@@ -13,6 +33,16 @@
    "country": "BS",
    "topics": [
     "Blind and vision"
+   ]
+  },
+  {
+   "title": "Australia: NDIS cuts removing thousands of children with disabilities",
+   "source": "World Socialist Web Site",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5NVEk2QzhTVUNkcjFKLTBiX0VsYVZSTFc5azcxOC1QcVVpQTA0dXRhVzZnT1JKenhoQ3U0RTUta2dEVzlFM1lzZWZvT0tRTDB5bkFxb3NCSjdpR1lZNV9MMDkzdWZoREZF?oc=5",
+   "date": "2026-12-24T03:22:05Z",
+   "country": "TT",
+   "topics": [
+    "Inclusion and rights"
    ]
   },
   {
