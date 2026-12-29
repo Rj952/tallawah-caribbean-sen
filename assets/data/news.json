@@ -1,9 +1,11 @@
 {
- "generated": "2026-12-27T16:58:53Z",
- "next": "2026-12-29T16:58:53Z",
+ "generated": "2026-12-29T18:05:53Z",
+ "next": "2026-12-31T18:05:53Z",
  "method": "Automated every 48 hours from public news headlines using keyword rules (no AI). Headlines, sources and links only.",
- "newThisRun": 114,
- "errors": [],
+ "newThisRun": 102,
+ "errors": [
+  "KN: HTTPError"
+ ],
  "items": [
   {
    "title": "UNICEF to conduct in-depth disability assessment in Antigua and Barbuda",
@@ -53,6 +55,16 @@
    "country": "DM",
    "topics": [
     "Autism"
+   ]
+  },
+  {
+   "title": "Taco Bell releases blind bags with limited-edition plushies",
+   "source": "The Times and Democrat",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQTFh4UHJwSnhLeGlLbGpXTUE1VVdlT0NEYnc4TW92Q1JWQ1JNMW5aT2N6XzNnX2N3SDFCMVkyVWhKaFFfQXRMcWxMcFJIYVhaT1RZUWJ6dEFHMG9hbHpjamM5ek1ab25jMTlYZEVyR1hqWVRyaV9rZ05qWHo1Zk96YUtQOUg3WWZaY2JlQ09QbHlndDkwVEs4Q3UwdW8yRkFzUHloMVhQbG9EOHk4cmUyNkExdw?oc=5",
+   "date": "2026-12-22T17:50:30Z",
+   "country": "AG",
+   "topics": [
+    "Blind and vision"
    ]
   },
   {
@@ -525,16 +537,6 @@
    "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNRUsweWh5MDVWX3NiNm9oMUhFbnpLOHJ6OHBoTU02dWV6TU9PNVhvek80ZWJHbW1hODQ5YktyblVpd3h6dEFaV3lUQ2RrQjR6djd1UkUwVWEzdEFlaEJIbGFncGhGcXVSek5VcGJYVExtaWRPSnU1cGsyYlpZcG44NVNwel90VTVDc2dZYlBYZFdIUV9ZZ2dwTzZJSE9qNUE4Xy00RkFOZGpuN0gySHMza2N0N2FiVE9Gc1lyX0ZlZ1hZNFViaktHZ21RTElXNmRJYmp2Q2pkMmhTN2k0Yktr?oc=5",
    "date": "2026-11-17T08:00:00Z",
    "country": "VC",
-   "topics": [
-    "Autism"
-   ]
-  },
-  {
-   "title": "Miramar, NSU launch pilot program to support autism community",
-   "source": "Caribbean National Weekly",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOa0hBTXRRdTZ0RlI3MmxHMkNFUFZIZVJRRFFJbFNEWUlBcVpadjZJaEE2bTdwcUk2THN0YUxFcS1EbmgyNDRvcmFPMy1mdmNYSXJXTFZRMjhMSkJSY0ZuOUxyeUgtRXh1c29PYW1mTU9iSlpDWjh1VUlBbUl3d04yWW5VZlZCQTVpRmRFdm9hd1N4SFJmajltNDhnc2dKUFh2VVhZcGxidVZGdw?oc=5",
-   "date": "2026-10-29T07:00:00Z",
-   "country": "CAR",
    "topics": [
     "Autism"
    ]
