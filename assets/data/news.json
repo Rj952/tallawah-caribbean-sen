@@ -1,12 +1,20 @@
 {
- "generated": "2026-12-29T18:05:53Z",
- "next": "2026-12-31T18:05:53Z",
+ "generated": "2026-12-31T17:56:17Z",
+ "next": "2027-01-02T17:56:17Z",
  "method": "Automated every 48 hours from public news headlines using keyword rules (no AI). Headlines, sources and links only.",
- "newThisRun": 102,
- "errors": [
-  "KN: HTTPError"
- ],
+ "newThisRun": 116,
+ "errors": [],
  "items": [
+  {
+   "title": "Scouts aim to widen access for disabled children",
+   "source": "Barbados Today",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPNVlHLURZOHpYQjV2c01Wd2lmUTlIOXlNZ1h5dTk3YXh3N0VfbHFxMFkyYjFPQU9LY1JTNG55a0NrdVVBNFRrWTV3d2hGeXJWQkxjaV9hSFluZVFmbk91ZDZsZzNRVnFZTXYyUS1mejB4X3d3cXgycFN5OFY3LTlsaHNFV1NIa0l2SW1QdEJB?oc=5",
+   "date": "2026-12-30T14:59:31Z",
+   "country": "BB",
+   "topics": [
+    "Inclusion and rights"
+   ]
+  },
   {
    "title": "UNICEF to conduct in-depth disability assessment in Antigua and Barbuda",
    "source": "Antigua News Room",
@@ -43,6 +51,16 @@
    "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5NVEk2QzhTVUNkcjFKLTBiX0VsYVZSTFc5azcxOC1QcVVpQTA0dXRhVzZnT1JKenhoQ3U0RTUta2dEVzlFM1lzZWZvT0tRTDB5bkFxb3NCSjdpR1lZNV9MMDkzdWZoREZF?oc=5",
    "date": "2026-12-24T03:22:05Z",
    "country": "TT",
+   "topics": [
+    "Inclusion and rights"
+   ]
+  },
+  {
+   "title": "Boston school wins $100K prize for innovative approach to educating students with disabilities",
+   "source": "Boston 25 News",
+   "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPNU0wYTNOU1ZxLUduaXpCd01OckFaNk05VGF2bXhFdHVVbEVCMnVQMWZjZmRtZ3EyMzZ3WkdfanJYb2dZMWRYbjBjZHNtWE9Rd2FUb2JEaGxXcGRlbGk3eFVMU09QbkwtV2NjcEdoMFhqNXp6RXZlUFRocVI2dnBrelNUOTFQNHFRc0FNSm1fRjI4Q2VwUVhkRXpNbkVMbWsxZ05zVk14dklQT210UkhHbFI1SW9JT1Y2OHFrS2RXZTN0d1NBdWdSYnpmVmhpQWprZmQ5a21VcTQ3LUtmU1JGS2FHY0c1SThhUzYzZ3Zobw?oc=5",
+   "date": "2026-12-23T22:28:03Z",
+   "country": "JM",
    "topics": [
     "Inclusion and rights"
    ]
