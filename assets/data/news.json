@@ -1,10 +1,22 @@
 {
- "generated": "2026-12-31T17:56:17Z",
- "next": "2027-01-02T17:56:17Z",
+ "generated": "2027-01-01T18:16:31Z",
+ "next": "2027-01-03T18:16:31Z",
  "method": "Automated every 48 hours from public news headlines using keyword rules (no AI). Headlines, sources and links only.",
  "newThisRun": 116,
- "errors": [],
+ "errors": [
+  "BB: HTTPError"
+ ],
  "items": [
+  {
+   "title": "Church Teachers’ College Hosts Special Education Conference January 8",
+   "source": "Jamaica Information Service (JIS)",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOUFEwdnBuam11VE9DTUVlT251Q1pCWkd2NThVaG8zeTA3cFE2TEVHRnBKVF9sd3J3OWZwYkxiN18xTjQtZjExM0R6SFZuUEdIbGxBRk9iX2R1c0h5bXk5ejlsZkNXQzF4MlN4ZlQ0eWk2d3lhc2JuN0VKVEZqV3NROUpFaUNySFQ3NFY5QWdkUnVpZw?oc=5",
+   "date": "2026-12-31T17:59:41Z",
+   "country": "JM",
+   "topics": [
+    "Teachers and training"
+   ]
+  },
   {
    "title": "Scouts aim to widen access for disabled children",
    "source": "Barbados Today",
